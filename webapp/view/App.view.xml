@@ -1,0 +1,110 @@
+<mvc:View
+  controllerName="com.company.ceodashboard.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:tnt="sap.tnt"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <tnt:ToolPage id="toolPage">
+
+    <!-- ── Shell Header ─────────────────────────────────── -->
+    <tnt:header>
+      <tnt:ToolHeader>
+        <Button
+          icon="sap-icon://menu2"
+          type="Transparent"
+          press=".onToggleSide"
+          tooltip="Toggle Navigation"/>
+        <Image
+          src="sap-icon://leads"
+          width="1.6rem"
+          class="sapUiSmallMarginBegin sapUiSmallMarginEnd"/>
+        <Title text="S/4HANA Control Tower" level="H4"/>
+        <Label text="CEO Executive View" class="sapUiSmallMarginBegin" design="Standard"/>
+        <ToolbarSpacer/>
+
+        <!-- Live indicator -->
+        <ObjectStatus
+          text="{= ${ui>/lastRefresh} !== '—' ? 'Live · ' + ${ui>/lastRefresh} : 'Loading…'}"
+          state="Success"
+          icon="sap-icon://connected"
+          class="sapUiSmallMarginEnd"/>
+
+        <!-- Alerts bell -->
+        <Button
+          icon="sap-icon://bell"
+          type="Transparent"
+          press=".onPressAlerts"
+          tooltip="{= ${ui>/alertCount} + ' active alerts'}">
+          <customData>
+            <core:CustomData key="badge" value="{ui>/alertCount}"/>
+          </customData>
+        </Button>
+
+        <!-- Refresh -->
+        <Button
+          icon="sap-icon://refresh"
+          type="Transparent"
+          press=".onPressRefresh"
+          tooltip="Refresh all data"/>
+
+        <!-- User -->
+        <Avatar
+          initials="CEO"
+          size="XS"
+          class="sapUiSmallMarginBegin"
+          tooltip="CEO — Executive View"/>
+      </tnt:ToolHeader>
+    </tnt:header>
+
+    <!-- ── Side Navigation ──────────────────────────────── -->
+    <tnt:sideContent>
+      <tnt:SideNavigation
+        id="sideNavigation"
+        itemSelect=".onNavSelect"
+        selectedKey="{shell>/selectedKey}">
+        <tnt:NavigationList>
+          <tnt:NavigationListItem
+            key="overview"
+            text="Overview"
+            icon="sap-icon://home"/>
+          <tnt:NavigationListItem
+            key="procurement"
+            text="Procurement"
+            icon="sap-icon://project-definition-triangle-2"/>
+          <tnt:NavigationListItem
+            key="sales"
+            text="Sales &amp; Revenue"
+            icon="sap-icon://sales-order"/>
+          <tnt:NavigationListItem
+            key="suppliers"
+            text="Suppliers"
+            icon="sap-icon://supplier"/>
+          <tnt:NavigationListItem
+            key="logistics"
+            text="Logistics"
+            icon="sap-icon://shipping-status"/>
+          <tnt:NavigationListItem
+            key="inventory"
+            text="Inventory"
+            icon="sap-icon://inventory"/>
+           <tnt:NavigationListItem
+            key="financials"
+            text="AP / AR Monitoring"
+            icon="sap-icon://payment-approval"/>
+          <tnt:NavigationListItem
+            key="alerts"
+            text="Alerts"
+            icon="sap-icon://alert"/>
+        </tnt:NavigationList>
+      </tnt:SideNavigation>
+    </tnt:sideContent>
+
+    <!-- ── Main Content ─────────────────────────────────── -->
+    <tnt:mainContents>
+      <NavContainer id="appNavContainer" height="100%"/>
+    </tnt:mainContents>
+
+  </tnt:ToolPage>
+</mvc:View>

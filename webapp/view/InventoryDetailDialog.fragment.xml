@@ -1,0 +1,125 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:mc="sap.suite.ui.microchart"
+  xmlns:l="sap.ui.layout"
+  xmlns:core="sap.ui.core">
+
+  <Dialog
+    title="{= 'Material ' + ${inv>/selectedMaterial/material} + ' — Inventory Detail'}"
+    contentWidth="620px"
+    resizable="true"
+    draggable="true"
+    afterClose=".onCloseDetail">
+
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <!-- ── Object Header ───────────────────────── -->
+        <ObjectHeader
+          title="{inv>/selectedMaterial/material}"
+          number="{inv>/selectedMaterial/daysOfCoverTxt}"
+          numberState="{= ${inv>/selectedMaterial/critical} ? 'Error' : ${inv>/selectedMaterial/atRisk} ? 'Warning' : 'Success'}"
+          intro="{= 'Plant: ' + ${inv>/selectedMaterial/plant} + ' · Unit: ' + ${inv>/selectedMaterial/baseUnit}}">
+          <attributes>
+            <ObjectAttribute label="Unrestricted"   text="{inv>/selectedMaterial/unrestrictedFmt}"/>
+            <ObjectAttribute label="Blocked"        text="{inv>/selectedMaterial/blockedFmt}"/>
+            <ObjectAttribute label="In Transit"     text="{inv>/selectedMaterial/inTransitFmt}"/>
+            <ObjectAttribute label="Open Inbound"   text="{= ${inv>/selectedMaterial/openInbound} + ' ' + ${inv>/selectedMaterial/baseUnit}}"/>
+          </attributes>
+          <statuses>
+            <ObjectStatus
+              text="{inv>/selectedMaterial/stockStatusText}"
+              state="{inv>/selectedMaterial/stockState}"
+              inverted="{inv>/selectedMaterial/critical}"/>
+          </statuses>
+        </ObjectHeader>
+
+        <!-- ── MRP / Cover Data ────────────────────── -->
+        <Panel headerText="Stock Position &amp; MRP" expandable="false" class="sapUiSmallMarginBottom">
+          <l:Grid defaultSpan="L6 M6 S12" class="sapUiSmallMargin">
+            <VBox>
+              <Label text="Reorder Point" design="Bold"/>
+              <ObjectStatus
+                text="{= ${inv>/selectedMaterial/reorderPoint} + ' ' + ${inv>/selectedMaterial/baseUnit}}"
+                state="{= ${inv>/selectedMaterial/belowReorder} ? 'Error' : 'None'}"/>
+            </VBox>
+            <VBox>
+              <Label text="Safety Stock" design="Bold"/>
+              <ObjectStatus
+                text="{= ${inv>/selectedMaterial/safetyStock} + ' ' + ${inv>/selectedMaterial/baseUnit}}"
+                state="{= ${inv>/selectedMaterial/belowSafety} ? 'Warning' : 'None'}"/>
+            </VBox>
+            <VBox>
+              <Label text="Planned Lead Time" design="Bold"/>
+              <Text text="{= ${inv>/selectedMaterial/leadTimeDays} + ' days'}"/>
+            </VBox>
+            <VBox>
+              <Label text="Projected Cover (incl. open POs)" design="Bold"/>
+              <ObjectStatus
+                text="{inv>/selectedMaterial/projectedCoverTxt}"
+                state="{= ${inv>/selectedMaterial/projectedCover} !== null &amp;&amp; ${inv>/selectedMaterial/projectedCover} &lt; 30 ? 'Warning' : 'Success'}"/>
+            </VBox>
+          </l:Grid>
+        </Panel>
+
+        <!-- ── Consumption Analytics ───────────────── -->
+        <Panel headerText="Consumption Analysis (MM_MATDOC_0001 · GI Movements)" expandable="false" class="sapUiSmallMarginBottom">
+          <l:Grid defaultSpan="L4 M4 S12" class="sapUiSmallMargin">
+            <VBox>
+              <Label text="Avg Daily — Last 30 Days" design="Bold"/>
+              <Text text="{= ${inv>/selectedMaterial/avgDaily30} + ' ' + ${inv>/selectedMaterial/baseUnit} + '/day'}"/>
+            </VBox>
+            <VBox>
+              <Label text="Avg Daily — Last 90 Days" design="Bold"/>
+              <Text text="{= ${inv>/selectedMaterial/avgDaily90} + ' ' + ${inv>/selectedMaterial/baseUnit} + '/day'}"/>
+            </VBox>
+            <VBox>
+              <Label text="Avg Daily — 12 Months" design="Bold"/>
+              <Text text="{= ${inv>/selectedMaterial/avgDaily12m} + ' ' + ${inv>/selectedMaterial/baseUnit} + '/day'}"/>
+            </VBox>
+            <VBox>
+              <Label text="Consumption Std Deviation (90d)" design="Bold"/>
+              <ObjectStatus
+                text="{= '± ' + ${inv>/selectedMaterial/stdDevQty} + ' ' + ${inv>/selectedMaterial/baseUnit}}"
+                state="{= ${inv>/selectedMaterial/stdDevQty} > ${inv>/selectedMaterial/avgDaily90} * 0.5 ? 'Warning' : 'None'}"/>
+            </VBox>
+            <VBox>
+              <Label text="Movement Records (12 months)" design="Bold"/>
+              <Text text="{inv>/selectedMaterial/consumptionCount}"/>
+            </VBox>
+            <VBox>
+              <Label text="Storage Locations" design="Bold"/>
+              <Text text="{inv>/selectedMaterial/storageLocations}"/>
+            </VBox>
+          </l:Grid>
+        </Panel>
+
+        <!-- ── 12-Month Trend Chart ─────────────────── -->
+        <Panel headerText="Monthly Consumption — Last 12 Months" expandable="false">
+          <VBox class="sapUiSmallMargin">
+            <mc:ColumnMicroChart
+              width="100%"
+              height="6rem"
+              allowColumnLabels="true">
+              <mc:columns>
+                <mc:ColumnMicroChartData
+                  items="{inv>/detailTrend}"
+                  label="{inv>label}"
+                  value="{inv>qty}"
+                  color="{= ${inv>qty} === 0 ? 'Neutral' : 'Good'}"/>
+              </mc:columns>
+            </mc:ColumnMicroChart>
+            <Text
+              text="Goods issue postings (movement types 201, 261, 551) by calendar month. Zero bars indicate no consumption recorded for that month."
+              class="sapUiTinyMarginTop sapUiSmallText"/>
+          </VBox>
+        </Panel>
+
+      </VBox>
+    </content>
+
+    <buttons>
+      <Button text="Close" press=".onCloseDetail"/>
+    </buttons>
+  </Dialog>
+</core:FragmentDefinition>

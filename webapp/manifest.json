@@ -1,0 +1,426 @@
+{
+  "_version": "1.42.0",
+  "sap.app": {
+    "id": "com.company.ceodashboard",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.21.0",
+      "toolsId": "5cd42b05-4efe-40c9-a4a0-10255f7b2afe"
+    },
+    "dataSources": {
+      "BusinessPartnerAPI": {
+        "uri": "/sap/opu/odata/sap/API_BUSINESS_PARTNER/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/bp/metadata.xml"
+        }
+      },
+      "BillihngAPI": {
+        "uri": "/sap/opu/odata/sap/SD_INVOICE_POST_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/billing/metadata.xml"
+        }
+      },
+      "purchaseorder": {
+        "uri": "/sap/opu/odata4/sap/api_purchaseorder_2/srvd_a2x/sap/purchaseorder/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/purchaseorder/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      },
+      "API_SALES_ORDER_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_SALES_ORDER_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/API_SALES_ORDER_SRV/API_SALES_ORDER_ANNO_MDL.xml"
+        }
+      },
+      "SalesOrderAPI": {
+        "uri": "/sap/opu/odata/sap/API_SALES_ORDER_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "API_SALES_ORDER_ANNO_MDL"
+          ],
+          "localUri": "localService/API_SALES_ORDER_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "API_BILLING_DOCUMENT_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_BILLING_DOCUMENT_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/API_BILLING_DOCUMENT_SRV/API_BILLING_DOCUMENT_ANNO_MDL.xml"
+        }
+      },
+      "BillingAPI": {
+        "uri": "/sap/opu/odata/sap/API_BILLING_DOCUMENT_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "API_BILLING_DOCUMENT_ANNO_MDL"
+          ],
+          "localUri": "localService/API_BILLING_DOCUMENT_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "InventoryAPI": {
+        "uri": "/sap/opu/odata/sap/API_MATERIAL_STOCK_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "API_MATERIAL_STOCK_ANNO_MDL"
+          ],
+          "localUri": "localService/InventoryAPI/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "MatDocAPI": {
+        "uri": "/sap/opu/odata/sap/MM_MATDOC_0001/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/inventory/metadata.xml"
+        }
+      },
+      "API_MATERIAL_STOCK_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_MATERIAL_STOCK_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/InventoryAPI/API_MATERIAL_STOCK_ANNO_MDL.xml"
+        }
+      },
+     "AcctgDocAPI": {
+        "uri": "/sap/opu/odata/sap/API_OPLACCTGDOCITEMCUBE_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/financials/metadata.xml"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "dashboard-manage": {
+          "semanticObject": "dashboard",
+          "action": "manage",
+          "title": "{{dashboard-manage.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "sap-icon://lead",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    },
+    "supportedThemes": [
+      "sap_horizon",
+      "sap_fiori_3",
+      "sap_horizon_dark"
+    ]
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.102.8",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {},
+        "sap.f": {},
+        "sap.ui.layout": {},
+        "sap.suite.ui.microchart": {},
+        "sap.ui.unified": {},
+        "sap.tnt": {},
+        "sap.ui.export": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.company.ceodashboard.i18n.i18n"
+        }
+      },
+      "sales": {
+        "dataSource": "SalesOrderAPI",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "useBatch": true,
+          "defaultBindingMode": "OneWay",
+          "refreshAfterChange": false,
+          "defaultCountMode": "Request"
+        }
+      },
+      "bp": {
+        "dataSource": "BusinessPartnerAPI",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "useBatch": true,
+          "defaultBindingMode": "OneWay",
+          "refreshAfterChange": false,
+          "defaultCountMode": "Request"
+        }
+      },
+      "billing": {
+        "dataSource": "BillingAPI",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "useBatch": true,
+          "defaultBindingMode": "OneWay",
+          "refreshAfterChange": false,
+          "defaultCountMode": "Request"
+        }
+      },
+      "inventory": {
+        "dataSource": "InventoryAPI",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "useBatch": true,
+          "defaultBindingMode": "OneWay",
+          "refreshAfterChange": false,
+          "defaultCountMode": "Request"
+        }
+      },
+      "matdoc": {
+        "dataSource": "MatDocAPI",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "useBatch": true,
+          "defaultBindingMode": "OneWay",
+          "refreshAfterChange": false,
+          "defaultCountMode": "Request"
+        }
+      },
+      "acctgdoc": {
+        "dataSource": "AcctgDocAPI",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "settings": {
+          "useBatch": true,
+          "defaultBindingMode": "OneWay",
+          "refreshAfterChange": false,
+          "defaultCountMode": "Request"
+        }
+      },
+      "ui": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "data": {
+            "busy": false,
+            "lastRefresh": "—",
+            "alertCount": 0,
+            "kpis": {
+              "openPOs": "—",
+              "closedPOs": "_",
+              "overduePOs": "—",
+              "blockedPOs": "—",
+              "totalPOValue": "—",
+              "threeWayMatch": "—",
+              "openOrders": "—",
+              "revenue": "—",
+              "avgOrderValue": "—",
+              "onTimeDelivery": "—",
+              "orderReturns": "—",
+              "activeSuppliers": "—",
+              "atRiskSuppliers": "—",
+              "totalShipments": "—",
+              "delayedShipments": "—",
+              "logisticsOTR": "—",
+              "avgDelayDays": "—",
+              "inventoryCritical":"—",
+              "inventoryAtRisk": "—",
+              "avgDaysOfCover":  "—",
+              "totalPayables":   "—",
+              "overduePayables": "—",
+              "totalReceivables":"—",
+              "overdueReceivables":"—",
+               "highDunningItems":"—"
+            },
+            "poStatusCounts": {
+              "open": 0,
+              "grPending": 0,
+              "invoiced": 0,
+              "blocked": 0,
+              "closed": 0
+            },
+            "spendByCategory": [],
+            "salesByOrg": [],
+            "soPipeline": [],
+            "supplierSpend": [],
+            "suppliersByCountry": [],
+            "alerts": [],
+            "alertSummary": {
+              "high": 0,
+              "medium": 0,
+              "low": 0
+            },
+            "logisticsKpis": {
+              "totalShipments": "—",
+              "delayed": "—",
+              "onTimeRate": "—",
+              "avgDelayDays": "—",
+              "onTimeRateState": "None"
+            },
+            "carrierBreakdown": [],
+            "laneBreakdown": [],
+            "delayedShipmentList": [],
+            "allShipments": []
+          }
+        }
+      },
+      "procurement": {
+        "dataSource": "purchaseorder",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "API_SALES_ORDER_SRV": {
+        "dataSource": "API_SALES_ORDER_SRV",
+        "preload": true,
+        "settings": {}
+      },
+      "API_BILLING_DOCUMENT_SRV": {
+        "dataSource": "API_BILLING_DOCUMENT_SRV",
+        "preload": true,
+        "settings": {}
+      },
+      "InventoryAPI": {
+        "dataSource": "InventoryAPI",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "com.company.ceodashboard.view",
+        "controlAggregation": "pages",
+        "controlId": "appNavContainer",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "overview",
+          "pattern": "",
+          "target": "overview"
+        },
+        {
+          "name": "procurement",
+          "pattern": "procurement",
+          "target": "procurement"
+        },
+        {
+          "name": "sales",
+          "pattern": "sales",
+          "target": "sales"
+        },
+        {
+          "name": "suppliers",
+          "pattern": "suppliers",
+          "target": "suppliers"
+        },
+        {
+          "name": "logistics",
+          "pattern": "logistics",
+          "target": "logistics"
+        },
+        {
+          "name": "inventory",
+          "pattern": "inventory",
+          "target": "inventory"
+        },
+           { "name": "financials",  "pattern": "financials",  "target": "financials"  },
+        {
+          "name": "alerts",
+          "pattern": "alerts",
+          "target": "alerts"
+        }
+      ],
+      "targets": {
+        "overview": {
+          "viewName": "Overview",
+          "viewId": "overview"
+        },
+        "procurement": {
+          "viewName": "Procurement",
+          "viewId": "procurement"
+        },
+        "sales": {
+          "viewName": "Sales",
+          "viewId": "sales"
+        },
+        "suppliers": {
+          "viewName": "Suppliers",
+          "viewId": "suppliers"
+        },
+        "logistics": {
+          "viewName": "Logistics",
+          "viewId": "logistics"
+        },
+        "inventory": {
+          "viewName": "Inventory",
+          "viewId": "inventory"
+        },
+        "financials":  { "viewName": "Financials",  "viewId": "financials"  },
+        "alerts": {
+          "viewName": "Alerts",
+          "viewId": "alerts"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.company.ceodashboard.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "comcompanyceodashboard"
+  }
+}

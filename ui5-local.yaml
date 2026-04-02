@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: com.company.ceodashboard
+type: application
+framework:
+  name: SAPUI5
+  version: 1.102.8
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ushell
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        backend:
+          - path: /sap
+            url: http://qs4adsonscp:443
+            client: '100'
+            destination: AGISS4H
+          - path: /sap/opu/odata/sap/API_SALES_ORDER_SRV/
+            url: http://qs4adsonscp:443
+            client: '100'
+            destination: AGISS4H
+          - path: /sap/opu/odata/sap/API_BILLING_DOCUMENT_SRV/
+            url: http://qs4adsonscp:443
+            client: '100'
+            destination: AGISS4H
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /sap/opu/odata/sap/API_BUSINESS_PARTNER
+            metadataPath: ./webapp/localService/bp/metadata.xml
+            mockdataPath: ./webapp/localService/BusinessPartnerAPI/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/SD_INVOICE_POST_SRV
+            metadataPath: ./webapp/localService/billing/metadata.xml
+            mockdataPath: ./webapp/localService/BillihngAPI/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata4/sap/api_purchaseorder_2/srvd_a2x/sap/purchaseorder/0001
+            metadataPath: ./webapp/localService/purchaseorder/metadata.xml
+            mockdataPath: ./webapp/localService/purchaseorder/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/API_SALES_ORDER_SRV
+            metadataPath: ./webapp/localService/API_SALES_ORDER_SRV/metadata.xml
+            mockdataPath: ./webapp/localService/SalesOrderAPI/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/API_BILLING_DOCUMENT_SRV
+            metadataPath: ./webapp/localService/API_BILLING_DOCUMENT_SRV/metadata.xml
+            mockdataPath: ./webapp/localService/BillingAPI/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/API_MATERIAL_STOCK_SRV
+            metadataPath: ./webapp/localService/InventoryAPI/metadata.xml
+            mockdataPath: ./webapp/localService/InventoryAPI/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/MM_MATDOC_0001
+            metadataPath: ./webapp/localService/inventory/metadata.xml
+            mockdataPath: ./webapp/localService/MatDocAPI/data
+            generateMockData: true
+        annotations:
+          - localPath: ./webapp/localService/API_SALES_ORDER_SRV/API_SALES_ORDER_ANNO_MDL.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_SALES_ORDER_ANNO_MDL',Version='0001')/$value/
+          - localPath: ./webapp/localService/API_BILLING_DOCUMENT_SRV/API_BILLING_DOCUMENT_ANNO_MDL.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_BILLING_DOCUMENT_ANNO_MDL',Version='0001')/$value/
+          - localPath: ./webapp/localService/InventoryAPI/API_MATERIAL_STOCK_ANNO_MDL.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_MATERIAL_STOCK_ANNO_MDL',Version='0001')/$value/

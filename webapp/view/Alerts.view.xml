@@ -1,0 +1,93 @@
+<mvc:View
+  controllerName="com.company.ceodashboard.controller.Alerts"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:card="sap.f.cards"
+  xmlns:l="sap.ui.layout">
+
+  <Page showHeader="false" backgroundDesign="List" busy="{ui>/busy}">
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <Title text="Live Exception Monitor" level="H4" class="sapUiSmallMarginBottom"/>
+        <Text
+          text="All alerts derived from 6 parallel OData queries across MM-PUR, SD, API_BUSINESS_PARTNER and SD_INVOICE_POST_SRV. No hardcoded data."
+          class="sapUiSmallMarginBottom"/>
+
+        <!-- ── Summary Tiles ──────────────────────────── -->
+        <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+          <f:Card width="11rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="High Priority" subtitle="Immediate action" iconSrc="sap-icon://alert" statusText="{ui>/alertSummary/high}" statusState="Error"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/alertSummary/high}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="11rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Medium" subtitle="Review recommended" iconSrc="sap-icon://warning2" statusText="{ui>/alertSummary/medium}" statusState="Warning"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/alertSummary/medium}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="11rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Informational" subtitle="FYI" iconSrc="sap-icon://message-information"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/alertSummary/low}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="11rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Total Alerts" subtitle="All modules" iconSrc="sap-icon://bell"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/alertCount}" level="H2"/></VBox></f:content>
+          </f:Card>
+        </l:HorizontalLayout>
+
+        <!-- ── Alert List ─────────────────────────────── -->
+        <Panel headerText="Active Exceptions — Derived from Live OData" expandable="false">
+          <List
+            id="listAlerts"
+            items="{ui>/alerts}"
+            noDataText="No exceptions found — all systems normal."
+            growing="true"
+            growingThreshold="20"
+            showSeparators="Inner">
+            <headerToolbar>
+              <Toolbar>
+                <SegmentedButton selectionChange=".onCategoryFilter">
+                  <items>
+                    <SegmentedButtonItem key="ALL"    text="All"/>
+                    <SegmentedButtonItem key="High"   text="High"/>
+                    <SegmentedButtonItem key="Medium" text="Medium"/>
+                    <SegmentedButtonItem key="Low"    text="Low"/>
+                  </items>
+                </SegmentedButton>
+                <ToolbarSpacer/>
+                <Text text="Last refresh: {ui>/lastRefresh}"/>
+              </Toolbar>
+            </headerToolbar>
+            <items>
+              <CustomListItem>
+                <HBox alignItems="Start" class="sapUiSmallMargin">
+                  <core:Icon
+                    src="{ui>icon}"
+                    size="1.4rem"
+                    color="{= ${ui>priority} === 'High' ? 'var(--sapNegativeColor)' : ${ui>priority} === 'Medium' ? 'var(--sapCriticalColor)' : 'var(--sapInformativeColor)'}"
+                    class="sapUiSmallMarginEnd sapUiSmallMarginTop"
+                    xmlns:core="sap.ui.core"/>
+                  <VBox class="sapUiSmallMarginEnd" width="100%">
+                    <HBox alignItems="Center" justifyContent="SpaceBetween">
+                      <ObjectStatus
+                        text="{ui>priority}"
+                        state="{path: 'ui>priority', formatter: '.Formatter.alertPriorityType'}"
+                        inverted="true"/>
+                      <HBox>
+                        <Label text="{ui>module}" design="Bold" class="sapUiSmallMarginEnd"/>
+                        <Label text="{ui>time}" class="sapUiSmallText"/>
+                      </HBox>
+                    </HBox>
+                    <Title text="{ui>title}" level="H6" class="sapUiTinyMarginTop"/>
+                    <Text text="{ui>description}" class="sapUiSmallText sapUiTinyMarginTop"/>
+                  </VBox>
+                </HBox>
+              </CustomListItem>
+            </items>
+          </List>
+        </Panel>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

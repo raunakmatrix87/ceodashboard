@@ -1,0 +1,60 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Dialog
+    title="{= 'Tracking: ' + ${track>/shipment/reference}}"
+    contentWidth="520px"
+    resizable="true"
+    draggable="true"
+    busy="{track>/busy}"
+    afterClose=".onCloseTracking">
+
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <!-- Shipment header -->
+        <ObjectHeader
+          title="{track>/shipment/reference}"
+          number="{path: 'track>/shipment/delayDays', formatter: '.Formatter.delayText'}"
+          numberState="{path: 'track>/shipment/delayDays', formatter: '.Formatter.delayState'}"
+          intro="{track>/shipment/carrier}">
+          <attributes>
+            <ObjectAttribute label="Route"    text="{= ${track>/shipment/pol} + ' → ' + ${track>/shipment/pod}}"/>
+            <ObjectAttribute label="ETA"      text="{track>/shipment/eta}"/>
+            <ObjectAttribute label="Mode"     text="{track>/shipment/mode}"/>
+          </attributes>
+          <statuses>
+            <ObjectStatus
+              text="{track>/shipment/status}"
+              state="{track>/shipment/statusState}"/>
+          </statuses>
+        </ObjectHeader>
+
+        <Title text="Tracking Events" level="H6" class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+
+        <List
+          id="listTrackingEvents"
+          items="{track>/events}"
+          noDataText="No tracking events available."
+          showSeparators="None">
+          <FeedListItem
+            sender="{track>location}"
+            text="{track>event}"
+            timestamp="{track>timestamp}"
+            showIcon="true"
+            icon="sap-icon://locate-me"/>
+        </List>
+
+        <Text
+          visible="{= !${track>/events}.length &amp;&amp; !${track>/busy}}"
+          text="Tracking events are loaded live from GET /api/v1/client-orders/{id}/tracking"
+          class="sapUiSmallText sapUiTinyMarginTop"/>
+      </VBox>
+    </content>
+
+    <buttons>
+      <Button text="Close" press=".onCloseTracking"/>
+    </buttons>
+  </Dialog>
+</core:FragmentDefinition>

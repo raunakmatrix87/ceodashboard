@@ -1,0 +1,136 @@
+<mvc:View
+  controllerName="com.company.ceodashboard.controller.Logistics"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:card="sap.f.cards"
+  xmlns:l="sap.ui.layout">
+
+  <Page showHeader="false" backgroundDesign="List" busy="{ui>/busy}">
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <!-- API source banner -->
+        <MessageStrip
+          type="Information"
+          showIcon="true"
+          showCloseButton="false"
+          text="Live data from TrackCargo REST API — routed via BTP Destination TRACKCARGO_API. API key injected server-side."
+          class="sapUiSmallMarginBottom"/>
+
+        <Title text="Logistics" level="H4" class="sapUiSmallMarginBottom"/>
+
+        <!-- ── KPI Tiles ──────────────────────────────── -->
+        <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Total Shipments" subtitle="Sea + Air · Live" iconSrc="sap-icon://shipping-status"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin">
+              <Title text="{ui>/logisticsKpis/totalShipments}" level="H2"/>
+              <Text text="{= 'Sea: ' + ${ui>/logisticsKpis/seaTotal} + ' · Air: ' + ${ui>/logisticsKpis/airTotal}}" class="sapUiSmallText"/>
+            </VBox></f:content>
+          </f:Card>
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Delayed Shipments" subtitle="Past ETA" iconSrc="sap-icon://lateness" statusText="{ui>/logisticsKpis/delayed}" statusState="Error"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/logisticsKpis/delayed}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="On-Time Rate" subtitle="Target ≥ 90%" iconSrc="sap-icon://status-positive" statusText="{ui>/logisticsKpis/onTimeRate}" statusState="{ui>/logisticsKpis/onTimeRateState}"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/logisticsKpis/onTimeRate}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Avg Delay" subtitle="Delayed shipments" iconSrc="sap-icon://time-entry-request"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/logisticsKpis/avgDelayDays}" level="H2"/></VBox></f:content>
+          </f:Card>
+        </l:HorizontalLayout>
+
+        <!-- ── Carrier Delay Breakdown ────────────────── -->
+        <Panel headerText="Delay Rate by Carrier — TrackCargo API" expandable="true" expanded="true" class="sapUiSmallMarginBottom">
+          <List
+            items="{ui>/carrierBreakdown}"
+            noDataText="No carrier data — TrackCargo API not connected.">
+            <StandardListItem
+              title="{ui>carrier}"
+              info="{ui>delayed} of {ui>total} delayed — {ui>delayRate}%"
+              infoState="{ui>delayRateState}"
+              icon="sap-icon://shipping-status"/>
+          </List>
+        </Panel>
+
+        <!-- ── Lane Breakdown ────────────────────────── -->
+        <Panel headerText="Delay Rate by Trade Lane — TrackCargo API" expandable="true" expanded="true" class="sapUiSmallMarginBottom">
+          <List
+            items="{ui>/laneBreakdown}"
+            noDataText="No lane data.">
+            <StandardListItem
+              title="{ui>lane}"
+              description="{ui>delayed} delayed of {ui>total} total"
+              info="{ui>delayRate}% delay rate"
+              infoState="{ui>delayRateState}"/>
+          </List>
+        </Panel>
+
+        <!-- ── Delayed Shipments Table ───────────────── -->
+        <Panel headerText="Delayed Shipments — TrackCargo REST API" expandable="false">
+          <Table
+            id="tableDelayedShipments"
+            items="{ui>/delayedShipmentList}"
+            growing="true"
+            growingThreshold="20"
+            alternateRowColors="true"
+            noDataText="No delayed shipments — all on time!"
+            itemPress=".onShipmentPress">
+            <headerToolbar>
+              <Toolbar>
+                <SegmentedButton selectionChange=".onModeFilterSelect">
+                  <items>
+                    <SegmentedButtonItem key="ALL" text="All"/>
+                    <SegmentedButtonItem key="SEA" text="Sea"/>
+                    <SegmentedButtonItem key="AIR" text="Air"/>
+                  </items>
+                </SegmentedButton>
+                <ToolbarSpacer/>
+                <Button
+                  text="Track New Shipment"
+                  icon="sap-icon://add"
+                  type="Emphasized"
+                  press=".onTrackNew"/>
+              </Toolbar>
+            </headerToolbar>
+            <columns>
+              <Column hAlign="Center" width="4rem"><Text text="Mode"/></Column>
+              <Column><Text text="Reference / AWB"/></Column>
+              <Column><Text text="Carrier"/></Column>
+              <Column><Text text="POL → POD"/></Column>
+              <Column hAlign="Center"><Text text="ETA"/></Column>
+              <Column hAlign="Center"><Text text="Delay"/></Column>
+              <Column hAlign="Center"><Text text="Status"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Navigation" press=".onShipmentPress">
+                <cells>
+                  <core:Icon
+                    src="{path: 'ui>mode', formatter: '.Formatter.modeIcon'}"
+                    size="1.2rem"
+                    xmlns:core="sap.ui.core"/>
+                  <ObjectIdentifier
+                    title="{ui>reference}"
+                    text="{ui>orderId}"/>
+                  <Text text="{ui>carrier}"/>
+                  <Text text="{= ${ui>pol} + ' → ' + ${ui>pod}}"/>
+                  <Text text="{ui>eta}"/>
+                  <ObjectStatus
+                    text="{path: 'ui>delayDays', formatter: '.Formatter.delayText'}"
+                    state="{path: 'ui>delayDays', formatter: '.Formatter.delayState'}"/>
+                  <ObjectStatus
+                    text="{ui>status}"
+                    state="{ui>statusState}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

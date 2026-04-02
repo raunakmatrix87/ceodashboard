@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: com.company.ceodashboard
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+        backend:
+          - path: /sap
+            url: http://qs4adsonscp:443
+            client: '100'
+            destination: AGISS4H
+          - path: /sap/opu/odata/sap/API_SALES_ORDER_SRV/
+            url: http://qs4adsonscp:443
+            client: '100'
+            destination: AGISS4H
+          - path: /sap/opu/odata/sap/API_BILLING_DOCUMENT_SRV/
+            url: http://qs4adsonscp:443
+            client: '100'
+            destination: AGISS4H
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon

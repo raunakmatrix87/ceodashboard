@@ -1,0 +1,361 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:card="sap.f.cards" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" controllerName="com.company.ceodashboard.controller.Financials">
+<Page showHeader="false" backgroundDesign="List" busy="{fin>/busy}">
+<content>
+<VBox class="sapUiSmallMargin">
+<!--  Data Source Banner  -->
+<MessageStrip type="Information" showIcon="true" showCloseButton="false" text="AP and AR open items from API_OPLACCTGDOC_SRV (Operational Accounting Document API). Single service for both AP (AccountType=K) and AR (AccountType=D). Filter: IsCleared=false. Activate via /IWFND/MAINT_SERVICE: API_OPLACCTGDOC_SRV." class="sapUiSmallMarginBottom"/>
+<!--  Filter Bar  -->
+<Panel headerText="Filters" expandable="true" expanded="false" class="sapUiSmallMarginBottom">
+<HBox alignItems="End" class="sapUiSmallMargin">
+<VBox class="sapUiSmallMarginEnd">
+<Label text="Company Code"/>
+<Select id="companyCodeFilter" width="14rem" change=".onCompanyCodeChange">
+<items>
+<core:Item key="" text="All Company Codes"/>
+<core:Item key="1000" text="1000 — Global HQ"/>
+<core:Item key="2000" text="2000 — EMEA"/>
+<core:Item key="3000" text="3000 — APAC"/>
+</items>
+</Select>
+</VBox>
+<Button text="Apply" type="Emphasized" icon="sap-icon://filter" press=".onApplyFilter"/>
+</HBox>
+</Panel>
+<!--  ══════════════════════════════════════════════
+             ACCOUNTS PAYABLE (AP) — AccountType = 'K'
+        ══════════════════════════════════════════════  -->
+<Title text="Accounts Payable — Vendor Open Items (AccountType='K')" level="H4" class="sapUiSmallMarginBottom"/>
+<l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Total Payables" subtitle="API_OPLACCTGDOC_SRV" iconSrc="sap-icon://expense-report"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ap/kpis/totalPayables}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Overdue Payables" subtitle="Past NetDueDate" iconSrc="sap-icon://alert" statusText="{fin>/ap/kpis/overduePayables}" statusState="Error"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ap/kpis/overduePayables}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Overdue %" subtitle="Of total AP balance" iconSrc="sap-icon://percentage" statusText="{fin>/ap/kpis/overduePct}" statusState="Error"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ap/kpis/overduePct}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Open Items" subtitle="IsCleared = false" iconSrc="sap-icon://document"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ap/kpis/openItems}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Overdue Items" subtitle="NetDueDate in past" iconSrc="sap-icon://time-entry-request" statusText="{fin>/ap/kpis/overdueItems}" statusState="Warning"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ap/kpis/overdueItems}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Blocked Payments" subtitle="PaymentBlockingReason ne ''" iconSrc="sap-icon://locked" statusText="{fin>/ap/kpis/blockedPayments}" statusState="Error"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ap/kpis/blockedPayments}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Cash Discount at Risk" subtitle="Discount window expired" iconSrc="sap-icon://customer-financial-fact-sheet" statusText="{fin>/ap/kpis/cashDiscountAtRisk}" statusState="Warning"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ap/kpis/cashDiscountAtRisk}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+</l:HorizontalLayout>
+<!--  AP Ageing  -->
+<Panel headerText="AP Ageing Analysis — Open Payables by Days Overdue" expandable="true" expanded="true" class="sapUiSmallMarginBottom">
+<VBox class="sapUiSmallMargin">
+<Text text="Ageing derived client-side from NetDueDate vs today. Source: A_OperationalAcctgDocItem · AccountType='K' · IsCleared=false." class="sapUiSmallText sapUiTinyMarginBottom"/>
+<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+<Label text="Not Yet Due" style="min-width:130px" design="Bold"/>
+<ProgressIndicator percentValue="{fin>/ap/ageingPct/notYetDue}" displayValue="{fin>/ap/ageingPct/notYetDue}%" state="None" width="60%"/>
+</HBox>
+<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+<Label text="1 – 30 Days" style="min-width:130px" design="Bold"/>
+<ProgressIndicator percentValue="{fin>/ap/ageingPct/bucket1to30}" displayValue="{fin>/ap/ageingPct/bucket1to30}%" state="Warning" width="60%"/>
+</HBox>
+<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+<Label text="31 – 60 Days" style="min-width:130px" design="Bold"/>
+<ProgressIndicator percentValue="{fin>/ap/ageingPct/bucket31to60}" displayValue="{fin>/ap/ageingPct/bucket31to60}%" state="Error" width="60%"/>
+</HBox>
+<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+<Label text="61 – 90 Days" style="min-width:130px" design="Bold"/>
+<ProgressIndicator percentValue="{fin>/ap/ageingPct/bucket61to90}" displayValue="{fin>/ap/ageingPct/bucket61to90}%" state="Error" width="60%"/>
+</HBox>
+<HBox alignItems="Center">
+<Label text="> 90 Days" style="min-width:130px" design="Bold"/>
+<ProgressIndicator percentValue="{fin>/ap/ageingPct/bucketOver90}" displayValue="{fin>/ap/ageingPct/bucketOver90}%" state="Error" width="60%"/>
+</HBox>
+</VBox>
+</Panel>
+<!--  Vendor Open Items Table  -->
+<Panel headerText="Vendor Open Items — A_OperationalAcctgDocItem · AccountType='K' · IsCleared=false" expandable="false">
+<Table id="tableVendors" items="{fin>/ap/vendors}" growing="true" growingThreshold="20" alternateRowColors="true" noDataText="No vendor open items — check API_OPLACCTGDOC_SRV activation." itemPress=".onVendorPress">
+<headerToolbar>
+<Toolbar>
+<SegmentedButton selectionChange=".onAPFilter">
+<items>
+<SegmentedButtonItem key="ALL" text="All"/>
+<SegmentedButtonItem key="OVERDUE" text="Overdue"/>
+<SegmentedButtonItem key="BLOCKED" text="Blocked"/>
+<SegmentedButtonItem key="CLEAN" text="Current"/>
+</items>
+</SegmentedButton>
+<ToolbarSpacer/>
+<SearchField width="16rem" placeholder="Vendor name or number…" search=".onAPSearch" liveChange=".onAPSearch"/>
+<Button icon="sap-icon://excel-attachment" tooltip="Export to Excel" press=".onExportAP"/>
+</Toolbar>
+</headerToolbar>
+<columns>
+<Column>
+<Text text="Vendor"/>
+</Column>
+<Column hAlign="End">
+<Text text="Total Open"/>
+</Column>
+<Column hAlign="End">
+<Text text="Overdue"/>
+</Column>
+<Column hAlign="Center">
+<Text text="Overdue %"/>
+</Column>
+<Column hAlign="End">
+<Text text="1–30d"/>
+</Column>
+<Column hAlign="End">
+<Text text="31–60d"/>
+</Column>
+<Column hAlign="End">
+<Text text="61–90d"/>
+</Column>
+<Column hAlign="End">
+<Text text=">90d"/>
+</Column>
+<Column hAlign="Center">
+<Text text="Items"/>
+</Column>
+<Column hAlign="Center">
+<Text text="Blocked"/>
+</Column>
+<Column hAlign="Center">
+<Text text="Risk"/>
+</Column>
+</columns>
+<items>
+<ColumnListItem type="Navigation" press=".onVendorPress">
+<cells>
+<ObjectIdentifier title="{fin>supplierName}" text="{fin>supplier}"/>
+<ObjectNumber number="{fin>totalAmountFmt}" hAlign="End"/>
+<ObjectNumber number="{fin>overdueTotalFmt}" state="{= ${fin>overdueTotal} > 0 ? 'Error' : 'None'}" hAlign="End"/>
+<ObjectStatus text="{= ${fin>overduePct} + '%'}" state="{fin>overdueState}"/>
+<Text text="{fin>overdue1to30}" textAlign="End"/>
+<Text text="{fin>overdue31to60}" textAlign="End"/>
+<Text text="{fin>overdue61to90}" textAlign="End"/>
+<ObjectNumber number="{fin>overdueOver90}" state="{= ${fin>overdueOver90} > 0 ? 'Error' : 'None'}" hAlign="End"/>
+<Text text="{fin>openItems}" textAlign="Center"/>
+<ObjectStatus text="{= ${fin>blockedItems} > 0 ? ${fin>blockedItems} + ' blocked' : '—'}" state="{= ${fin>blockedItems} > 0 ? 'Error' : 'None'}"/>
+<ObjectStatus text="{= ${fin>overdueState} === 'Error' ? 'High' : ${fin>overdueState} === 'Warning' ? 'Medium' : 'Low'}" state="{fin>overdueState}"/>
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+</Panel>
+<!--  ══════════════════════════════════════════════
+             ACCOUNTS RECEIVABLE (AR) — AccountType = 'D'
+        ══════════════════════════════════════════════  -->
+<Title text="Accounts Receivable — Customer Open Items (AccountType='D')" level="H4" class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
+<l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Total Receivables" subtitle="API_OPLACCTGDOC_SRV" iconSrc="sap-icon://money-bills"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ar/kpis/totalReceivables}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Overdue Receivables" subtitle="Past NetDueDate" iconSrc="sap-icon://alert" statusText="{fin>/ar/kpis/overdueReceivables}" statusState="Error"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ar/kpis/overdueReceivables}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Overdue %" subtitle="Of total AR balance" iconSrc="sap-icon://percentage" statusText="{fin>/ar/kpis/overduePct}" statusState="Error"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ar/kpis/overduePct}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Open Items" subtitle="IsCleared = false" iconSrc="sap-icon://document"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ar/kpis/openItems}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Overdue Items" subtitle="NetDueDate in past" iconSrc="sap-icon://time-entry-request" statusText="{fin>/ar/kpis/overdueItems}" statusState="Warning"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ar/kpis/overdueItems}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="High Dunning (≥ Lvl 3)" subtitle="DunningLevel ge 3" iconSrc="sap-icon://warning" statusText="{fin>/ar/kpis/highDunningItems}" statusState="Error"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{fin>/ar/kpis/highDunningItems}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+</l:HorizontalLayout>
+<!--  AR Ageing  -->
+<Panel headerText="AR Ageing Analysis — Open Receivables by Days Overdue" expandable="true" expanded="true" class="sapUiSmallMarginBottom">
+<VBox class="sapUiSmallMargin">
+<Text text="Ageing derived client-side from NetDueDate vs today. Source: A_OperationalAcctgDocItem · AccountType='D' · IsCleared=false." class="sapUiSmallText sapUiTinyMarginBottom"/>
+<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+<Label text="Not Yet Due" style="min-width:130px" design="Bold"/>
+<ProgressIndicator percentValue="{fin>/ar/ageingPct/notYetDue}" displayValue="{fin>/ar/ageingPct/notYetDue}%" state="None" width="60%"/>
+</HBox>
+<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+<Label text="1 – 30 Days" style="min-width:130px" design="Bold"/>
+<ProgressIndicator percentValue="{fin>/ar/ageingPct/bucket1to30}" displayValue="{fin>/ar/ageingPct/bucket1to30}%" state="Warning" width="60%"/>
+</HBox>
+<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+<Label text="31 – 60 Days" style="min-width:130px" design="Bold"/>
+<ProgressIndicator percentValue="{fin>/ar/ageingPct/bucket31to60}" displayValue="{fin>/ar/ageingPct/bucket31to60}%" state="Error" width="60%"/>
+</HBox>
+<HBox alignItems="Center" class="sapUiTinyMarginBottom">
+<Label text="61 – 90 Days" style="min-width:130px" design="Bold"/>
+<ProgressIndicator percentValue="{fin>/ar/ageingPct/bucket61to90}" displayValue="{fin>/ar/ageingPct/bucket61to90}%" state="Error" width="60%"/>
+</HBox>
+<HBox alignItems="Center">
+<Label text="> 90 Days" style="min-width:130px" design="Bold"/>
+<ProgressIndicator percentValue="{fin>/ar/ageingPct/bucketOver90}" displayValue="{fin>/ar/ageingPct/bucketOver90}%" state="Error" width="60%"/>
+</HBox>
+</VBox>
+</Panel>
+<!--  Customer Open Items Table  -->
+<Panel headerText="Customer Open Items — A_OperationalAcctgDocItem · AccountType='D' · IsCleared=false" expandable="false">
+<Table id="tableCustomers" items="{fin>/ar/customers}" growing="true" growingThreshold="20" alternateRowColors="true" noDataText="No customer open items — check API_OPLACCTGDOC_SRV activation." itemPress=".onCustomerPress">
+<headerToolbar>
+<Toolbar>
+<SegmentedButton selectionChange=".onARFilter">
+<items>
+<SegmentedButtonItem key="ALL" text="All"/>
+<SegmentedButtonItem key="OVERDUE" text="Overdue"/>
+<SegmentedButtonItem key="DUNNED" text="Dunned"/>
+<SegmentedButtonItem key="CLEAN" text="Current"/>
+</items>
+</SegmentedButton>
+<ToolbarSpacer/>
+<SearchField width="16rem" placeholder="Customer name or number…" search=".onARSearch" liveChange=".onARSearch"/>
+<Button icon="sap-icon://excel-attachment" tooltip="Export to Excel" press=".onExportAR"/>
+</Toolbar>
+</headerToolbar>
+<columns>
+<Column>
+<Text text="Customer"/>
+</Column>
+<Column hAlign="End">
+<Text text="Total Open"/>
+</Column>
+<Column hAlign="End">
+<Text text="Overdue"/>
+</Column>
+<Column hAlign="Center">
+<Text text="Overdue %"/>
+</Column>
+<Column hAlign="End">
+<Text text="1–30d"/>
+</Column>
+<Column hAlign="End">
+<Text text="31–60d"/>
+</Column>
+<Column hAlign="End">
+<Text text=">90d"/>
+</Column>
+<Column hAlign="Center">
+<Text text="Items"/>
+</Column>
+<Column hAlign="Center">
+<Text text="Dunning Level"/>
+</Column>
+<Column hAlign="Center">
+<Text text="AR Risk"/>
+</Column>
+</columns>
+<items>
+<ColumnListItem type="Navigation" press=".onCustomerPress">
+<cells>
+<ObjectIdentifier title="{fin>customerName}" text="{fin>customer}"/>
+<ObjectNumber number="{fin>totalAmountFmt}" hAlign="End"/>
+<ObjectNumber number="{fin>overdueTotalFmt}" state="{= ${fin>overdueTotal} > 0 ? 'Error' : 'None'}" hAlign="End"/>
+<ObjectStatus text="{= ${fin>overduePct} + '%'}" state="{fin>overdueState}"/>
+<Text text="{fin>overdue1to30}" textAlign="End"/>
+<Text text="{fin>overdue31to60}" textAlign="End"/>
+<ObjectNumber number="{fin>overdueOver90}" state="{= ${fin>overdueOver90} > 0 ? 'Error' : 'None'}" hAlign="End"/>
+<Text text="{fin>openItems}" textAlign="Center"/>
+<ObjectStatus text="{fin>dunningText}" state="{fin>dunningState}"/>
+<ObjectStatus text="{= ${fin>overdueState} === 'Error' ? 'High' : ${fin>overdueState} === 'Warning' ? 'Medium' : 'Low'}" state="{fin>overdueState}"/>
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+</Panel>
+</VBox>
+</content>
+</Page>
+</mvc:View>

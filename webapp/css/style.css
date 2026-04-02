@@ -1,0 +1,24 @@
+/* Enter your custom styles here *//* CEO Control Tower — custom CSS
+   Only overrides where sap.m / sap_horizon have no built-in equivalent.
+   All layout, color, typography: standard SAP UI5 Horizon theme.
+*/
+
+/* Compact density for desktop CEO view */
+.sapUiSizeCompact .sapMTile { font-size: 0.875rem; }
+
+/* Side nav item active indicator via Horizon theme tokens */
+.sapTntNavigationListItem.sapTntNavigationListItemSelected {
+  border-left: 3px solid var(--sapSelectedColor, #0064d9);
+}
+
+/* Ensure full-height layout */
+html, body, #content { height: 100%; overflow: hidden; }
+
+/* KPI card uniform height */
+.sapFCard { min-height: 6rem; }
+
+/* Small text helper */
+.sapUiSmallText { font-size: 0.75rem; color: var(--sapContent_LabelColor); }
+
+/* Tight vertical spacing for list alerts */
+.sapMLIB .sapUiSmallMargin { margin: 0.5rem; }

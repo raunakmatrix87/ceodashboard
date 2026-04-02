@@ -1,0 +1,175 @@
+<mvc:View
+  controllerName="com.company.ceodashboard.controller.Sales"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:card="sap.f.cards"
+  xmlns:l="sap.ui.layout">
+
+  <Page showHeader="false" backgroundDesign="List" busy="{ui>/busy}">
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <Title text="Sales &amp; Revenue" level="H4" class="sapUiSmallMarginBottom"/>
+        <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Revenue (MTD)" subtitle="SD Billing · F2 invoices" iconSrc="sap-icon://money-bills" statusText="Live" statusState="Success"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/revenue}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Open Sales Orders" subtitle="SD · Not completed" iconSrc="sap-icon://sales-order"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/openOrders}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Blocked Orders" subtitle="Reason code set" iconSrc="sap-icon://locked" statusText="{ui>/kpis/blockedOrders}" statusState="Error"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/blockedOrders}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Returns (MTD)" subtitle="Credit memos G2" iconSrc="sap-icon://undo"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/orderReturns}" level="H2"/></VBox></f:content>
+          </f:Card>
+        </l:HorizontalLayout>
+
+        <!-- ── Sales Orders Table — direct OData binding ─ -->
+        <Panel headerText="Sales Orders" expandable="false">
+          <Table
+            id="tableSalesOrders"
+            items="{
+              path: 'sales>/A_SalesOrder',
+              parameters: {
+                select: 'SalesOrder,SalesOrganization,SoldToParty,TotalNetAmount,TransactionCurrency,SalesOrderDate,RequestedDeliveryDate,OverallSDProcessStatus,OverallDeliveryStatus',
+                sorters: [{ path: 'TotalNetAmount', descending: true }]
+              }
+            }"
+            growing="true"
+            growingThreshold="20"
+            alternateRowColors="true"
+            noDataText="No sales orders.">
+            <headerToolbar>
+              <Toolbar>
+                <SegmentedButton selectionChange=".onSOFilterSelect">
+                  <items>
+                    <SegmentedButtonItem key="ALL"     text="All"/>
+                    <SegmentedButtonItem key="OPEN"    text="Open"/>
+                    <SegmentedButtonItem key="BLOCKED" text="Blocked"/>
+                  </items>
+                </SegmentedButton>
+                <ToolbarSpacer/>
+                <SearchField
+                  width="14rem"
+                  placeholder="Search SO, customer…"
+                  search=".onSOSearch"
+                  liveChange=".onSOSearch"/>
+              </Toolbar>
+            </headerToolbar>
+            <columns>
+              <Column><Text text="SO Number"/></Column>
+              <Column><Text text="Customer"/></Column>
+              <Column><Text text="Sales Org"/></Column>
+              <Column hAlign="End"><Text text="Net Amount"/></Column>
+              <Column hAlign="Center"><Text text="SO Date"/></Column>
+              <Column hAlign="Center"><Text text="Req. Delivery"/></Column>
+              <Column hAlign="Center"><Text text="Process Status"/></Column>
+              <Column hAlign="Center"><Text text="Delivery"/></Column>
+              <Column hAlign="Center"><Text text="Block"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Navigation">
+                <cells>
+                  <ObjectIdentifier title="{sales>SalesOrder}"/>
+                  <ObjectIdentifier
+                    title="{sales>SoldToParty}"/>
+                  <Text text="{sales>SalesOrganization}"/>
+                  <ObjectNumber
+                    number="{path: 'sales>TotalNetAmount', type: 'sap.ui.model.type.Float', formatOptions: { groupingEnabled: true, minFractionDigits: 2, maxFractionDigits: 2 }}"
+                    unit="{sales>TransactionCurrency}"/>
+                  <Text text="{path: 'sales>SalesOrderDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short' }}"/>
+                  <Text text="{path: 'sales>RequestedDeliveryDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short' }}"/>
+                  <ObjectStatus
+                    text="{path: 'sales>OverallSDProcessStatus', formatter: '.Formatter.soStatusText'}"
+                    state="{path: 'sales>OverallSDProcessStatus', formatter: '.Formatter.soStatusState'}"/>
+                  <ObjectStatus
+                    text="{path: 'sales>OverallDeliveryStatus', formatter: '.Formatter.deliveryStatusText'}"
+                    state="{path: 'sales>OverallDeliveryStatus', formatter: '.Formatter.deliveryStatusState'}"/>
+                  <ObjectStatus
+                    text="{path: 'sales>DeliveryBlockReason', formatter: '.Formatter.blockText'}"
+                    state="{path: 'sales>DeliveryBlockReason', formatter: '.Formatter.blockState'}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+        <!-- ── Top Customers ─────────────────────────── -->
+        <Panel headerText="Top Customers by Revenue" expandable="true" expanded="true" class="sapUiSmallMarginTop">
+          <Table
+            id="tableTopCustomers"
+            items="{ui>/topCustomers}"
+            alternateRowColors="true"
+            noDataText="Loading customer revenue data…">
+            <columns>
+              <Column><Text text="Customer Name"/></Column>
+              <Column><Text text="Customer ID"/></Column>
+              <Column hAlign="End"><Text text="Revenue (MTD)"/></Column>
+              <Column hAlign="Center"><Text text="Invoices"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="{ui>name}"/>
+                  <Text text="{ui>id}"/>
+                  <Text text="{ui>revenue}"/>
+                  <Text text="{ui>orders}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+        <!-- ── Billing Documents Table ────────────────── -->
+        <Panel headerText="Billing Documents" expandable="true" expanded="false" class="sapUiSmallMarginTop">
+          <Table
+            items="{
+              path: 'billing>/A_BillingDocument',
+              parameters: {
+                select: 'BillingDocument,BillingDocumentType,SalesOrganization,BillingDocumentDate,SoldToParty,TotalNetAmount,TransactionCurrency',
+                sorters: [{ path: 'BillingDocumentDate', descending: true }],
+                top: 50
+              }
+            }"
+            growing="true"
+            growingThreshold="20"
+            alternateRowColors="true"
+            noDataText="No billing documents.">
+            <columns>
+              <Column><Text text="Document"/></Column>
+              <Column><Text text="Type"/></Column>
+              <Column><Text text="Sales Org"/></Column>
+              <Column><Text text="Customer"/></Column>
+              <Column hAlign="End"><Text text="Amount"/></Column>
+              <Column hAlign="Center"><Text text="Date"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <ObjectIdentifier title="{billing>BillingDocument}"/>
+                  <ObjectStatus
+                    text="{path: 'billing>BillingDocumentType', formatter: '.Formatter.billingTypeText'}"
+                    state="{path: 'billing>BillingDocumentType', formatter: '.Formatter.billingTypeState'}"/>
+                  <Text text="{billing>SalesOrganization}"/>
+                  <Text text="{billing>SoldToParty}"/>
+                  <ObjectNumber
+                    number="{billing>TotalNetAmount}"
+                    unit="{billing>TransactionCurrency}"
+                    state="{path: 'billing>BillingDocumentType', formatter: '.Formatter.billingTypeState'}"/>
+                  <Text text="{path: 'billing>BillingDocumentDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short' }}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

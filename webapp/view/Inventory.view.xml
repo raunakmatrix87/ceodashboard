@@ -1,0 +1,288 @@
+<mvc:View
+  controllerName="com.company.ceodashboard.controller.Inventory"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:card="sap.f.cards"
+  xmlns:l="sap.ui.layout"
+  xmlns:mc="sap.suite.ui.microchart"
+  xmlns:core="sap.ui.core">
+
+  <Page showHeader="false" backgroundDesign="List" busy="{inv>/busy}">
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <!-- ── Data Source Banner ──────────────────────────── -->
+        <MessageStrip
+          type="Information"
+          showIcon="true"
+          showCloseButton="false"
+          text="Live data from API_MATERIAL_STOCK_SRV (current stock) and MM_MATDOC_0001 (movement history). Standard SAP OData — no custom ABAP required."
+          class="sapUiSmallMarginBottom"/>
+
+        <!-- ── Filter Bar ───────────────────────────────────── -->
+        <Panel headerText="Filters" expandable="true" expanded="true" class="sapUiSmallMarginBottom">
+          <l:HorizontalLayout allowWrapping="true">
+            <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom" style="min-width:180px">
+              <Label text="Plant"/>
+              <Select id="plantFilter" width="14rem" change=".onPlantChange">
+                <items>
+                  <core:Item key=""     text="All Plants"/>
+                  <core:Item key="1000" text="1000 — Main Plant"/>
+                  <core:Item key="1100" text="1100 — Warehouse A"/>
+                  <core:Item key="2000" text="2000 — Distribution"/>
+                </items>
+              </Select>
+            </VBox>
+            <VBox class="sapUiSmallMarginEnd sapUiSmallMarginBottom" style="min-width:180px">
+              <Label text="Min Days of Cover Alert Threshold"/>
+              <StepInput
+                id="coverThreshold"
+                value="{inv>/minCoverAlert}"
+                min="1" max="180" step="5"
+                width="10rem"
+                change=".onCoverThresholdChange"/>
+            </VBox>
+            <VBox class="sapUiSmallMarginBottom" style="align-self:flex-end">
+              <Button text="Apply" type="Emphasized" icon="sap-icon://filter" press=".onApplyFilter"/>
+            </VBox>
+          </l:HorizontalLayout>
+        </Panel>
+
+        <!-- ── Summary KPI Tiles ────────────────────────────── -->
+        <Title text="Inventory" level="H4" class="sapUiSmallMarginBottom"/>
+        <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header>
+              <card:Header
+                title="Total Materials"
+                subtitle="Monitored positions"
+                iconSrc="sap-icon://inventory"/>
+            </f:header>
+            <f:content>
+              <VBox alignItems="Center" class="sapUiSmallMargin">
+                <Title text="{inv>/summary/totalMaterials}" level="H2"/>
+              </VBox>
+            </f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header>
+              <card:Header
+                title="Critical / Out of Stock"
+                subtitle="Below 14 days or zero"
+                iconSrc="sap-icon://alert"
+                statusText="{inv>/summary/critical}"
+                statusState="Error"/>
+            </f:header>
+            <f:content>
+              <VBox alignItems="Center" class="sapUiSmallMargin">
+                <Title text="{inv>/summary/critical}" level="H2"/>
+              </VBox>
+            </f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header>
+              <card:Header
+                title="At Risk"
+                subtitle="{= 'Below ' + ${inv>/minCoverAlert} + '-day threshold'}"
+                iconSrc="sap-icon://warning2"
+                statusText="{inv>/summary/atRisk}"
+                statusState="Warning"/>
+            </f:header>
+            <f:content>
+              <VBox alignItems="Center" class="sapUiSmallMargin">
+                <Title text="{inv>/summary/atRisk}" level="H2"/>
+              </VBox>
+            </f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header>
+              <card:Header
+                title="Healthy Materials"
+                subtitle="Above cover threshold"
+                iconSrc="sap-icon://status-positive"
+                statusText="{inv>/summary/healthy}"
+                statusState="Success"/>
+            </f:header>
+            <f:content>
+              <VBox alignItems="Center" class="sapUiSmallMargin">
+                <Title text="{inv>/summary/healthy}" level="H2"/>
+              </VBox>
+            </f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header>
+              <card:Header
+                title="Avg Days of Cover"
+                subtitle="Portfolio-level average"
+                iconSrc="sap-icon://time-entry-request"/>
+            </f:header>
+            <f:content>
+              <VBox alignItems="Center" class="sapUiSmallMargin">
+                <Title
+                  text="{= ${inv>/summary/avgDaysOfCover} !== null ? ${inv>/summary/avgDaysOfCover} + 'd' : '—'}"
+                  level="H2"/>
+              </VBox>
+            </f:content>
+          </f:Card>
+
+        </l:HorizontalLayout>
+
+        <!-- ── Portfolio Consumption Trend (12-month microchart) ─ -->
+        <Panel headerText="Portfolio Consumption Trend — 12 Months (MM_MATDOC_0001 · GI Movements)"
+          expandable="true" expanded="true" class="sapUiSmallMarginBottom">
+          <mc:ColumnMicroChart
+            id="chartPortfolioTrend"
+            width="100%"
+            height="5rem"
+            allowColumnLabels="true">
+            <mc:columns>
+              <mc:ColumnMicroChartData
+                label="{inv>label}"
+                value="{inv>qty}"
+                color="Neutral"/>
+            </mc:columns>
+          </mc:ColumnMicroChart>
+          <Text
+            text="Monthly goods issue volume (movement types 201, 261, 551) across all monitored materials and plants."
+            class="sapUiTinyMarginTop sapUiSmallText"/>
+        </Panel>
+
+        <!-- ── Material Stock Table ──────────────────────────── -->
+        <Panel
+          headerText="Material Stock &amp; Days of Cover"
+          expandable="false">
+          <Table
+            id="tableMaterials"
+            items="{inventory>/A_MatlStkInAcctMod}"
+            growing="true"
+            growingThreshold="25"
+            alternateRowColors="true"
+            noDataText="No inventory data — check API_MATERIAL_STOCK_SRV service activation."
+            itemPress=".onMaterialPress">
+            <headerToolbar>
+              <Toolbar>
+                <SegmentedButton selectionChange=".onStockStatusFilter">
+                  <items>
+                    <SegmentedButtonItem key="ALL"      text="All"/>
+                    <SegmentedButtonItem key="CRITICAL" text="Critical"/>
+                    <SegmentedButtonItem key="ATRISK"   text="At Risk"/>
+                    <SegmentedButtonItem key="HEALTHY"  text="Healthy"/>
+                  </items>
+                </SegmentedButton>
+                <ToolbarSpacer/>
+                <SearchField
+                  width="14rem"
+                  placeholder="Material, plant…"
+                  search=".onMaterialSearch"
+                  liveChange=".onMaterialSearch"/>
+                <Button
+                  icon="sap-icon://excel-attachment"
+                  tooltip="Export to Excel"
+                  press=".onExportInventory"/>
+              </Toolbar>
+            </headerToolbar>
+            <columns>
+              <Column><Text text="Material"/></Column>
+              <Column hAlign="Center" width="4rem"><Text text="Plant"/></Column>
+              <Column hAlign="End"><Text text="Stock Type"/></Column>
+              <Column hAlign="End"><Text text="Stock Quantity in MBS Unit"/></Column>
+              <!-- <Column hAlign="End"><Text text="Open Inbound"/></Column>
+              <Column hAlign="Center"><Text text="Reorder Point"/></Column>
+              <Column hAlign="Center"><Text text="Avg Daily (90d)"/></Column>
+              <Column hAlign="Center"><Text text="Days of Cover"/></Column>
+              <Column hAlign="Center"><Text text="Projected Cover"/></Column>
+              <Column hAlign="Center"><Text text="Status"/></Column>
+              <Column hAlign="Center" width="8rem"><Text text="12-Month Trend"/></Column> -->
+            </columns>
+            <items>
+              <ColumnListItem type="Navigation" press=".onMaterialPress">
+                <cells>
+                  <ObjectIdentifier title="{inventory>Material}" text="{inventory>MaterialBaseUnit}"/>
+                  <Text text="{inventory>Plant}" textAlign="Center"/>
+                  <!-- <ObjectNumber
+                    number="{inv>unrestricted}"
+                    unit="{inv>baseUnit}"
+                    state="{inv>stockState}"
+                    hAlign="End"/> -->
+                  <Text text="{path:'inventory>InventoryStockType',formatter:'.Formatter.stockTypeClassification'}" textAlign="End"/>
+                  <Text text="{inventory>MatlWrhsStkQtyInMatlBaseUnit}" textAlign="End"/>
+                  <!-- <ObjectNumber
+                    number="{inv>reorderPoint}"
+                    unit="{inv>baseUnit}"
+                    hAlign="Center"
+                    state="{= ${inv>belowReorder} ? 'Error' : 'None'}"/>
+                  <Text text="{= ${inv>avgDaily90} > 0 ? ${inv>avgDaily90} + ' ' + ${inv>baseUnit} + '/d' : 'N/A'}" textAlign="Center"/>
+                  <ObjectStatus
+                    text="{inv>daysOfCoverTxt}"
+                    state="{= ${inv>critical} ? 'Error' : ${inv>atRisk} ? 'Warning' : 'Success'}"
+                    inverted="{inv>critical}"/> -->
+                  <!-- <ObjectStatus
+                    text="{inv>projectedCoverTxt}"
+                    state="{= ${inv>projectedCover} !== null &amp;&amp; ${inv>projectedCover} &lt; 30 ? 'Warning' : 'None'}"/>
+                  <ObjectStatus
+                    text="{inv>stockStatusText}"
+                    state="{inv>stockState}"
+                    inverted="{inv>critical}"/>
+                 
+                  <mc:LineMicroChart
+                    size="XS"
+                    width="7rem"
+                    height="2.5rem"
+                    points="{inv>monthlyTrend}"
+                    color="{= ${inv>critical} ? 'Error' : ${inv>atRisk} ? 'Critical' : 'Neutral'}">
+                    <mc:points>
+                      <mc:LineMicroChartPoint value="{inv>qty}"/>
+                    </mc:points>
+                  </mc:LineMicroChart> -->
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+        <!-- ── At-Risk Materials Quick List ──────────────────── -->
+        <Panel
+          headerText="At-Risk &amp; Critical Materials — Below Cover Threshold or Reorder Point"
+          expandable="true"
+          expanded="true"
+          visible="{= ${inv>/summary/critical} > 0 || ${inv>/summary/atRisk} > 0}"
+          class="sapUiSmallMarginTop">
+          <List
+            items="{inv>/atRisk}"
+            noDataText="No at-risk materials."
+            showSeparators="Inner">
+            <StandardListItem
+              title="{= ${inv>material} + ' · Plant ' + ${inv>plant}}"
+              description="{= 'Unrestricted: ' + ${inv>unrestrictedFmt} + ' · Avg daily: ' + ${inv>avgDaily90} + ' ' + ${inv>baseUnit} + '/d'}"
+              info="{inv>daysOfCoverTxt}"
+              infoState="{= ${inv>critical} ? 'Error' : 'Warning'}"
+              icon="sap-icon://warning2"
+              type="Navigation"
+              press=".onMaterialPress"/>
+          </List>
+          <List
+            items="{inv>/outOfStock}"
+            noDataText=""
+            showSeparators="None"
+            visible="{= ${inv>/outOfStock}.length > 0}">
+            <StandardListItem
+              title="{= ${inv>material} + ' · Plant ' + ${inv>plant} + ' — OUT OF STOCK'}"
+              description="{= 'Last known stock: ' + ${inv>unrestrictedFmt} + ' · Open inbound: ' + ${inv>openInbound} + ' ' + ${inv>baseUnit}}"
+              info="Critical"
+              infoState="Error"
+              icon="sap-icon://alert"
+              type="Navigation"
+              press=".onMaterialPress"/>
+          </List>
+        </Panel>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

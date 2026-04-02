@@ -1,0 +1,99 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core">
+<Dialog title="{= 'AP Open Items: ' + ${fin>/selectedVendor/supplierName} + ' (' + ${fin>/selectedVendor/supplier} + ')'}" contentWidth="720px" resizable="true" draggable="true" busy="{fin>/itemDialogBusy}" afterClose=".onCloseVendorDialog">
+<content>
+<VBox class="sapUiSmallMargin">
+<!--  Vendor header  -->
+<ObjectHeader title="{fin>/selectedVendor/supplierName}" number="{fin>/selectedVendor/totalAmountFmt}" numberState="{= ${fin>/selectedVendor/overdueTotal} > 0 ? 'Error' : 'None'}" intro="{= 'Vendor: ' + ${fin>/selectedVendor/supplier} + ' · Co.Code: ' + ${fin>/selectedVendor/companyCode}}">
+<attributes>
+<ObjectAttribute label="Total Open" text="{fin>/selectedVendor/totalAmountFmt}"/>
+<ObjectAttribute label="Overdue" text="{fin>/selectedVendor/overdueTotalFmt}"/>
+<ObjectAttribute label="Overdue %" text="{= ${fin>/selectedVendor/overduePct} + '%'}"/>
+<ObjectAttribute label="Payment Terms" text="{fin>/selectedVendor/paymentTerms}"/>
+<ObjectAttribute label="Open Items" text="{fin>/selectedVendor/openItems}"/>
+<ObjectAttribute label="Blocked" text="{= ${fin>/selectedVendor/blockedItems} > 0 ? ${fin>/selectedVendor/blockedItems} + ' item(s) blocked' : '—'}"/>
+</attributes>
+<statuses>
+<ObjectStatus text="{= ${fin>/selectedVendor/overdueState} === 'Error' ? 'High Risk' : 'Normal'}" state="{fin>/selectedVendor/overdueState}"/>
+</statuses>
+</ObjectHeader>
+<!--  Ageing summary grid  -->
+<Panel headerText="AP Ageing by Bucket" expandable="false" class="sapUiSmallMarginBottom">
+<l:Grid defaultSpan="L4 M6 S12" class="sapUiSmallMargin">
+<VBox>
+<Label text="Not Yet Due"/>
+<Text text="{fin>/selectedVendor/notYetDue}"/>
+</VBox>
+<VBox>
+<Label text="1–30 Days Overdue"/>
+<ObjectStatus text="{fin>/selectedVendor/overdue1to30}" state="{= ${fin>/selectedVendor/overdue1to30} > 0 ? 'Warning' : 'None'}"/>
+</VBox>
+<VBox>
+<Label text="31–60 Days Overdue"/>
+<ObjectStatus text="{fin>/selectedVendor/overdue31to60}" state="{= ${fin>/selectedVendor/overdue31to60} > 0 ? 'Error' : 'None'}"/>
+</VBox>
+<VBox>
+<Label text="61–90 Days Overdue"/>
+<ObjectStatus text="{fin>/selectedVendor/overdue61to90}" state="{= ${fin>/selectedVendor/overdue61to90} > 0 ? 'Error' : 'None'}"/>
+</VBox>
+<VBox>
+<Label text="> 90 Days Overdue"/>
+<ObjectStatus text="{fin>/selectedVendor/overdueOver90}" state="{= ${fin>/selectedVendor/overdueOver90} > 0 ? 'Error' : 'None'}"/>
+</VBox>
+</l:Grid>
+</Panel>
+<!--  Line items  -->
+<Title text="Open Line Items — A_OperationalAcctgDocItem · AccountType='K' · IsCleared=false" level="H6" class="sapUiSmallMarginBottom"/>
+<Table items="{fin>/vendorItems}" growing="true" growingThreshold="20" alternateRowColors="true" noDataText="No open items for this vendor.">
+<columns>
+<Column>
+<Text text="Document"/>
+</Column>
+<Column>
+<Text text="Type"/>
+</Column>
+<Column>
+<Text text="Doc Date"/>
+</Column>
+<Column>
+<Text text="Net Due Date"/>
+</Column>
+<Column hAlign="End">
+<Text text="Amount"/>
+</Column>
+<Column hAlign="Center">
+<Text text="Days Overdue"/>
+</Column>
+<Column>
+<Text text="Reference"/>
+</Column>
+<Column>
+<Text text="PO Ref"/>
+</Column>
+<Column hAlign="Center">
+<Text text="Block"/>
+</Column>
+</columns>
+<items>
+<ColumnListItem>
+<cells>
+<Text text="{fin>documentNumber}"/>
+<Text text="{fin>docType}"/>
+<Text text="{path:'fin>docDate', type:'sap.ui.model.type.Date', formatOptions:{style:'short'}}"/>
+<Text text="{path:'fin>dueDate', type:'sap.ui.model.type.Date', formatOptions:{style:'short'}}"/>
+<ObjectNumber number="{fin>amount}" unit="{fin>currency}" hAlign="End"/>
+<ObjectStatus text="{= ${fin>daysOverdue} > 0 ? '+' + ${fin>daysOverdue} + 'd' : 'Current'}" state="{fin>overdueState}"/>
+<Text text="{fin>reference}"/>
+<Text text="{fin>purchaseOrder}"/>
+<ObjectStatus text="{= ${fin>isBlocked} ? 'Blocked' : '—'}" state="{fin>blockedState}"/>
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+<Text text="Source: API_OPLACCTGDOC_SRV / A_OperationalAcctgDocItem · AccountType='K' · IsCleared=false. S/4HANA T-code: FBL1N (Vendor Open Items)." class="sapUiSmallText sapUiTinyMarginTop"/>
+</VBox>
+</content>
+<buttons>
+<Button text="Close" press=".onCloseVendorDialog"/>
+</buttons>
+</Dialog>
+</core:FragmentDefinition>

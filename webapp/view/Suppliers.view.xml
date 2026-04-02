@@ -1,0 +1,87 @@
+<mvc:View
+  controllerName="com.company.ceodashboard.controller.Suppliers"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:card="sap.f.cards"
+  xmlns:l="sap.ui.layout">
+
+  <Page showHeader="false" backgroundDesign="List" busy="{ui>/busy}">
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <Title text="Suppliers" level="H4" class="sapUiSmallMarginBottom"/>
+        <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Active Suppliers" subtitle="Not blocked" iconSrc="sap-icon://supplier" statusText="Active" statusState="Success"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/activeSuppliers}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="At-Risk Suppliers" subtitle="FI / MM blocked" iconSrc="sap-icon://status-negative" statusText="{ui>/kpis/atRiskSuppliers}" statusState="Error"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/atRiskSuppliers}" level="H2"/></VBox></f:content>
+          </f:Card>
+        </l:HorizontalLayout>
+
+        <!-- ── Supplier Master Table — direct OData ───── -->
+        <Panel headerText="Supplier Master" expandable="false">
+          <Table
+            id="tableSuppliers"
+            items="{
+              path: 'bp>/A_Supplier',
+              parameters: {
+                select: 'Supplier,SupplierName,Industry,SupplierAccountGroup,CreationDate,PostingIsBlocked,PurchasingIsBlocked',
+                sorters: [{ path: 'SupplierName', descending: false }]
+              }
+            }"
+            growing="true"
+            growingThreshold="25"
+            alternateRowColors="true"
+            noDataText="No suppliers.">
+            <headerToolbar>
+              <Toolbar>
+                <Switch
+                  id="blockedSwitch"
+                  state="false"
+                  change=".onBlockedOnly"
+                  customTextOn="Blocked"
+                  customTextOff="All"/>
+                <Label text="Blocked Only" class="sapUiSmallMarginBegin"/>
+                <ToolbarSpacer/>
+                <SearchField
+                  width="16rem"
+                  placeholder="Supplier name, ID, country…"
+                  search=".onSupplierSearch"
+                  liveChange=".onSupplierSearch"/>
+              </Toolbar>
+            </headerToolbar>
+            <columns>
+              <Column><Text text="Supplier ID"/></Column>
+              <Column><Text text="Name"/></Column>
+              <!-- <Column hAlign="Center"><Text text="Country"/></Column>
+              <Column><Text text="City"/></Column> -->
+              <Column><Text text="Industry"/></Column>
+              <Column hAlign="Center"><Text text="Created"/></Column>
+              <Column hAlign="Center"><Text text="Status"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Inactive">
+                <cells>
+                  <ObjectIdentifier title="{bp>Supplier}"/>
+                  <Text text="{bp>SupplierName}"/>
+                  <!-- <Text text="{bp>Country}"/>
+                  <Text text="{bp>CityName}"/> -->
+                  <Text text="{bp>Industry}"/>
+                  <Text text="{path: 'bp>CreationDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short' }}"/>
+                  <ObjectStatus
+                    text="{parts: [{path: 'bp>PostingIsBlocked'}, {path: 'bp>PurchasingIsBlocked'}], formatter: '.Formatter.supplierBlockText'}"
+                    state="{parts: [{path: 'bp>PostingIsBlocked'}, {path: 'bp>PurchasingIsBlocked'}], formatter: '.Formatter.supplierBlockState'}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

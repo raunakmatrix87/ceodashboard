@@ -1,0 +1,137 @@
+<mvc:View
+  controllerName="com.company.ceodashboard.controller.Procurement"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:card="sap.f.cards"
+  xmlns:l="sap.ui.layout">
+
+  <Page showHeader="false" backgroundDesign="List" busy="{ui>/busy}">
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <!-- ── KPI Tiles ──────────────────────────────── -->
+        <Title text="Procurement" level="H4" class="sapUiSmallMarginBottom"/>
+        <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Open POs" subtitle="Not closed · YTD" iconSrc="sap-icon://project-definition-triangle-2"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/openPOs}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Closed POs" subtitle="closed" iconSrc="sap-icon://completed" statusText="{ui>/kpis/overduePOs}" statusState="Error"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/closedPOs}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Blocked POs" subtitle="Status = B" iconSrc="sap-icon://locked" statusText="{ui>/kpis/blockedPOs}" statusState="Error"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/blockedPOs}" level="H2"/></VBox></f:content>
+          </f:Card>
+          <!-- <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="PO Value" subtitle="Open POs · YTD" iconSrc="sap-icon://money-bills"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/kpis/totalPOValue}" level="H2"/></VBox></f:content>
+          </f:Card> -->
+        </l:HorizontalLayout>
+
+        <!-- ── Purchase Orders Table — direct ODataModel binding ─ -->
+        <Panel headerText="Purchase Orders" expandable="false">
+          <Table
+            id="tablePurchaseOrders"
+            items="{
+              path: 'procurement>/PurchaseOrderItem',
+              parameters: {
+                select: 'PurchaseOrder,Material,NetAmount,DocumentCurrency,IsCompletelyDelivered,GoodsReceiptIsExpected',
+                sorters: [{ path: 'NetAmount', descending: true }]
+              }
+            }"
+            growing="true"
+            growingThreshold="20"
+            alternateRowColors="true"
+            mode="None"
+            noDataText="No purchase orders."
+            itemPress=".onPOPress">
+            <headerToolbar>
+              <Toolbar>
+                <SegmentedButton id="poStatusFilter" selectionChange=".onPOFilterSelect">
+                  <items>
+                    <SegmentedButtonItem key="ALL"     text="All"/>
+                    <SegmentedButtonItem key="OPEN"    text="Open"/>
+                    <SegmentedButtonItem key="BLOCKED" text="Blocked"/>
+                    <SegmentedButtonItem key="CLOSED"  text="Closed"/>
+                  </items>
+                </SegmentedButton>
+                <ToolbarSpacer/>
+                <SearchField
+                  width="16rem"
+                  placeholder="Search PO, vendor…"
+                  search=".onPOSearch"
+                  liveChange=".onPOSearch"/>
+                <Button icon="sap-icon://excel-attachment" tooltip="Export to Excel" press=".onExportPO"/>
+              </Toolbar>
+            </headerToolbar>
+            <columns>
+              <Column><Text text="PO Number"/></Column>
+              <Column><Text text="Vendor"/></Column>
+              <Column hAlign="End"><Text text="Net Amount"/></Column>
+              <Column hAlign="Center"><Text text="Currency"/></Column>
+              <Column hAlign="Center"><Text text="Status"/></Column>
+              <Column hAlign="Center"><Text text="GR Expected"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Navigation" press=".onPOPress">
+                <cells>
+                  <ObjectIdentifier title="{procurement>PurchaseOrder}"/>
+                  <ObjectIdentifier
+                    title="{procurement>Material}"
+                    />
+                  <ObjectNumber
+                    number="{path: 'procurement>NetAmount', type: 'sap.ui.model.type.Float', formatOptions: { groupingEnabled: true, minFractionDigits: 2, maxFractionDigits: 2 }}"
+                    unit="{procurement>DocumentCurrency}"/>
+                  <Text text="{procurement>DocumentCurrency}"/>
+                  <!-- <Text text="{procurement>PurchaseOrderDate}"/> -->
+                  <ObjectStatus
+                    text="{path: 'procurement>IsCompletelyDelivered', formatter: '.Formatter.poStatusText'}"
+                    state="{path: 'procurement>IsCompletelyDelivered', formatter: '.Formatter.poStatusState'}"/>
+                  <CheckBox enabled="false" selected="{procurement>GoodsReceiptIsExpected}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+        <!-- ── Purchase Requisitions Table ───────────── -->
+        <!-- <Panel headerText="Purchase Requisitions — MM_PUR_PO_MAINT_V2_SRV / PurchaseRequisitions" expandable="true" expanded="false" class="sapUiSmallMarginTop">
+            <Table
+            growing="true"
+            growingThreshold="15"
+            alternateRowColors="true"
+            noDataText="No purchase requisitions.">
+            <columns>
+              <Column><Text text="PR Number"/></Column>
+              <Column><Text text="Material"/></Column>
+              <Column><Text text="Material Group"/></Column>
+              <Column hAlign="End"><Text text="Amount"/></Column>
+              <Column hAlign="Center"><Text text="Created"/></Column>
+              <Column hAlign="Center"><Text text="Status"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <ObjectIdentifier title="{procurement>PurchaseRequisition}"/>
+                  <Text text="{procurement>Material}"/>
+                  <Text text="{procurement>MaterialGroup}"/>
+                  <ObjectNumber
+                    number="{procurement>TotalNetAmount}"
+                    unit="{procurement>DocumentCurrency}"/>
+                  <Text text="{path: 'procurement>CreationDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short' }}"/>
+                  <ObjectStatus
+                    text="{path: 'procurement>PurchaseRequisitionStatus', formatter: '.Formatter.poStatusText'}"
+                    state="{path: 'procurement>PurchaseRequisitionStatus', formatter: '.Formatter.poStatusState'}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel> -->
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,50 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+
+  <Dialog
+    title="Track New Shipment"
+    contentWidth="400px"
+    draggable="true">
+
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Text
+          text="Creates a tracking order via POST /api/v1/client-orders/create on TrackCargo API."
+          class="sapUiSmallText sapUiSmallMarginBottom"/>
+
+        <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+          <f:content>
+            <Label text="Mode" required="true"/>
+            <Select selectedKey="{newShipment>/type}">
+              <items>
+                <core:Item key="sea" text="Sea Freight"/>
+                <core:Item key="air" text="Air Freight"/>
+                <core:Item key="road" text="Road Freight"/>
+              </items>
+            </Select>
+
+            <Label text="Tracking Number (BL / AWB / Container)" required="true"/>
+            <Input value="{newShipment>/trackingNumber}" placeholder="e.g. MAEU123456789"/>
+
+            <Label text="Carrier (SCAC / IATA Code)" required="true"/>
+            <Input value="{newShipment>/carrier}" placeholder="e.g. MAEU, EK"/>
+
+            <Label text="Internal Reference (PO / SO)"/>
+            <Input value="{newShipment>/reference}" placeholder="e.g. 4500012345"/>
+
+            <Label text="Description"/>
+            <Input value="{newShipment>/description}" placeholder="Optional free text"/>
+          </f:content>
+        </f:SimpleForm>
+      </VBox>
+    </content>
+
+    <buttons>
+      <Button text="Create Tracking Order" type="Emphasized" press=".onConfirmTrackNew"/>
+      <Button text="Cancel" press=".onCancelTrackNew"/>
+    </buttons>
+  </Dialog>
+</core:FragmentDefinition>

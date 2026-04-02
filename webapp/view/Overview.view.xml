@@ -1,0 +1,240 @@
+<mvc:View
+  controllerName="com.company.ceodashboard.controller.Overview"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:card="sap.f.cards"
+  xmlns:l="sap.ui.layout"
+  xmlns:mc="sap.suite.ui.microchart"
+  xmlns:core="sap.ui.core">
+
+  <Page showHeader="false" backgroundDesign="List" busy="{ui>/busy}">
+    <content>
+      <VBox class="sapUiSmallMargin">
+
+        <!-- ── Alert Strip ────────────────────────── -->
+        <MessageStrip
+          visible="{= ${ui>/data/alertSummary/high} > 0}"
+          type="Error"
+          showIcon="true"
+          showCloseButton="false"
+          text="{= ${ui>/data/alertSummary/high} + ' critical alert(s) require immediate attention. Open the Alerts tab for details.'}"
+          class="sapUiSmallMarginBottom"/>
+
+        <!-- ── Section: Procurement KPIs ─────────── -->
+        <Title text="Procurement" level="H5" class="sapUiTinyMarginBottom"/>
+        <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Open POs" subtitle="MM-PUR · Active" iconSrc="sap-icon://project-definition-triangle-2"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/openPOs}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Overdue Items" subtitle="Past delivery date" iconSrc="sap-icon://alert" statusText="{ui>/kpis/overduePOs}" statusState="Error"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/overduePOs}" level="H2" class="sapUiSmallText"/></VBox></f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Blocked POs" subtitle="Require release" iconSrc="sap-icon://locked" statusText="{ui>/kpis/blockedPOs}" statusState="Error"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/blockedPOs}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+          <!-- <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Total PO Value" subtitle="YTD spend" iconSrc="sap-icon://money-bills"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/kpis/totalPOValue}" level="H2"/></VBox></f:content>
+          </f:Card> -->
+
+        </l:HorizontalLayout>
+
+        <!-- ── Section: Sales KPIs ─────────────────── -->
+        <Title text="Sales &amp; Revenue" level="H5" class="sapUiTinyMarginBottom"/>
+        <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Revenue (MTD)" subtitle="SD Billing · F2" iconSrc="sap-icon://money-bills" statusText="Live" statusState="Success"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/revenue}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Open Sales Orders" iconSrc="sap-icon://sales-order"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/openOrders}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Avg Order Value" subtitle="MTD billing average" iconSrc="sap-icon://vertical-bar-chart"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/avgOrderValue}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Order Returns" subtitle="Credit memos G2" iconSrc="sap-icon://undo"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/orderReturns}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+        </l:HorizontalLayout>
+
+        <!-- ── Section: Logistics + Suppliers ──────── -->
+        <Title text="Logistics, Inventory &amp; Suppliers" level="H5" class="sapUiTinyMarginBottom"/>
+        <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Active Suppliers" iconSrc="sap-icon://supplier"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/activeSuppliers}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="At-Risk Suppliers" iconSrc="sap-icon://status-negative" statusText="{ui>/kpis/atRiskSuppliers}" statusState="Error"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/atRiskSuppliers}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+           <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Critical Stock" subtitle="MM-INV · Out of stock or &lt; 14d" iconSrc="sap-icon://inventory" statusText="{ui>/kpis/inventoryCritical}" statusState="Error"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/kpis/inventoryCritical}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Avg Days of Cover" subtitle="Portfolio average" iconSrc="sap-icon://time-entry-request"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/kpis/avgDaysOfCover}" level="H2"/></VBox></f:content>
+          </f:Card>
+          
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Total Shipments" subtitle="TrackCargo · Live" iconSrc="sap-icon://shipping-status"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/totalShipments}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+            <f:header><card:Header title="Logistics OTR" subtitle="On-time rate" iconSrc="sap-icon://lateness" statusText="{ui>/kpis/logisticsOTR}" statusState="{ui>/kpis/logisticsOTRState}"/></f:header>
+            <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/logisticsOTR}" level="H2"/></VBox></f:content>
+          </f:Card>
+
+        </l:HorizontalLayout>
+
+              <!-- ── Section: AP / AR ──────────────────────── -->
+      <Title text="Accounts Payable &amp; Receivable" level="H5" class="sapUiTinyMarginBottom"/>
+<l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
+<!--  AP / AR tiles — data from API_OPLACCTGDOC_SRV (single service, AccountType K/D)  -->
+<f:Card width="13rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Total Payables" iconSrc="sap-icon://expense-report"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{ui>/data/kpis/totalPayables}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="13rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Overdue Payables" iconSrc="sap-icon://alert" statusText="{ui>/kpis/overduePayables}" statusState="Error"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{ui>/data/kpis/overduePayables}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="13rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Total Receivables" subtitle="AR · API_OPLACCTGDOC_SRV · AccountType='D'" iconSrc="sap-icon://money-bills"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{ui>/data/kpis/totalReceivables}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<f:Card width="13rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="Overdue Receivables" subtitle="AR · NetDueDate past today" iconSrc="sap-icon://alert" statusText="{ui>/kpis/overdueReceivables}" statusState="Error"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{ui>/data/kpis/overdueReceivables}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+<!--  High Dunning replaces credit limit — credit limit not available in API_OPLACCTGDOC_SRV  -->
+<f:Card width="13rem" class="sapUiTinyMarginEnd">
+<f:header>
+<card:Header title="High Dunning (≥ Lvl 3)" subtitle="AR · DunningLevel ge 3" iconSrc="sap-icon://warning" statusText="{ui>/kpis/highDunningItems}" statusState="Error"/>
+</f:header>
+<f:content>
+<VBox alignItems="Center" class="sapUiSmallMargin">
+<Title text="{ui>/data/kpis/highDunningItems}" level="H2"/>
+</VBox>
+</f:content>
+</f:Card>
+</l:HorizontalLayout>
+
+
+        <!-- ── Revenue Microchart (bar per sales org) ─ -->
+        <Panel headerText="Revenue by Sales Organisation (MTD — SD_INVOICE_POST_SRV)" expandable="true" expanded="true" class="sapUiSmallMarginBottom">
+          <mc:ColumnMicroChart
+            id="chartRevBySalesOrg"
+            width="100%"
+            height="6rem"
+            allowColumnLabels="true">
+            <!-- <mc:columns>
+              <core:Fragment fragmentName="com.company.ceodashboard.view.RevenueColumns" type="XML"/>
+            </mc:columns> -->
+          </mc:ColumnMicroChart>
+          <Text text="Revenue per Sales Organisation MTD from SD billing documents (type F2)." class="sapUiTinyMarginTop sapUiSmallText"/>
+        </Panel>
+
+        <!-- ── Recent Sales Orders (direct OData binding) ─ -->
+        <Panel headerText="Recent Sales Orders" expandable="true" expanded="true">
+          <Table
+            id="tblOverviewSO"
+            items="{
+              path: 'sales>/A_SalesOrder',
+              parameters: {
+                select: 'SalesOrder,SoldToParty,TotalNetAmount,TransactionCurrency,SalesOrderDate,OverallSDProcessStatus,DeliveryBlockReason',
+                sorters: [{ path: 'SalesOrderDate', descending: true }],
+                top: 10
+              }
+            }"
+            growing="true"
+            growingThreshold="10"
+            alternateRowColors="true"
+            noDataText="No sales orders found.">
+            <headerToolbar>
+              <Toolbar>
+                <Title text="Latest Sales Orders" level="H6"/>
+                <ToolbarSpacer/>
+                <Button icon="sap-icon://arrow-right" text="Open Sales Tab" press=".navTo('sales')" type="Transparent"/>
+              </Toolbar>
+            </headerToolbar>
+            <columns>
+              <Column><Text text="SO Number"/></Column>
+              <Column><Text text="Customer"/></Column>
+              <Column hAlign="End"><Text text="Net Amount"/></Column>
+              <Column hAlign="Center"><Text text="Date"/></Column>
+              <Column hAlign="Center"><Text text="Status"/></Column>
+              <Column hAlign="Center"><Text text="Blocked"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Navigation">
+                <cells>
+                  <ObjectIdentifier title="{sales>SalesOrder}"/>
+                  <Text text="{sales>SoldToParty}"/>
+                  <ObjectNumber
+                    number="{sales>TotalNetAmount}"
+                    unit="{sales>TransactionCurrency}"
+                    state="{path: 'sales>DeliveryBlockReason', formatter: '.Formatter.blockState'}"/>
+                  <Text text="{path: 'sales>SalesOrderDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'short' }}"/>
+                  <ObjectStatus
+                    text="{path: 'sales>OverallSDProcessStatus', formatter: '.Formatter.soStatusText'}"
+                    state="{path: 'sales>OverallSDProcessStatus', formatter: '.Formatter.soStatusState'}"/>
+                  <ObjectStatus
+                    text="{path: 'sales>DeliveryBlockReason', formatter: '.Formatter.blockText'}"
+                    state="{path: 'sales>DeliveryBlockReason', formatter: '.Formatter.blockState'}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>
