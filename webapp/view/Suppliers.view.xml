@@ -12,11 +12,11 @@
 
         <Title text="Suppliers" level="H4" class="sapUiSmallMarginBottom"/>
         <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardGreen sapUiTinyMarginEnd">
             <f:header><card:Header title="Active Suppliers" subtitle="Not blocked" iconSrc="sap-icon://supplier" statusText="Active" statusState="Success"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/activeSuppliers}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
             <f:header><card:Header title="At-Risk Suppliers" subtitle="FI / MM blocked" iconSrc="sap-icon://status-negative" statusText="{ui>/kpis/atRiskSuppliers}" statusState="Error"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/atRiskSuppliers}" level="H2"/></VBox></f:content>
           </f:Card>

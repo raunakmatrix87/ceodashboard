@@ -25,17 +25,17 @@
         <Title text="Procurement" level="H5" class="sapUiTinyMarginBottom"/>
         <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardBlue sapUiTinyMarginEnd">
             <f:header><card:Header title="Open POs" subtitle="MM-PUR · Active" iconSrc="sap-icon://project-definition-triangle-2"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/openPOs}" level="H2"/></VBox></f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardAmber sapUiTinyMarginEnd">
             <f:header><card:Header title="Overdue Items" subtitle="Past delivery date" iconSrc="sap-icon://alert" statusText="{ui>/kpis/overduePOs}" statusState="Error"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/overduePOs}" level="H2" class="sapUiSmallText"/></VBox></f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
             <f:header><card:Header title="Blocked POs" subtitle="Require release" iconSrc="sap-icon://locked" statusText="{ui>/kpis/blockedPOs}" statusState="Error"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/blockedPOs}" level="H2"/></VBox></f:content>
           </f:Card>
@@ -51,22 +51,22 @@
         <Title text="Sales &amp; Revenue" level="H5" class="sapUiTinyMarginBottom"/>
         <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardGreen sapUiTinyMarginEnd">
             <f:header><card:Header title="Revenue (MTD)" subtitle="SD Billing · F2" iconSrc="sap-icon://money-bills" statusText="Live" statusState="Success"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/revenue}" level="H2"/></VBox></f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardBlue sapUiTinyMarginEnd">
             <f:header><card:Header title="Open Sales Orders" iconSrc="sap-icon://sales-order"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/openOrders}" level="H2"/></VBox></f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardTeal sapUiTinyMarginEnd">
             <f:header><card:Header title="Avg Order Value" subtitle="MTD billing average" iconSrc="sap-icon://vertical-bar-chart"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/avgOrderValue}" level="H2"/></VBox></f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardPurple sapUiTinyMarginEnd">
             <f:header><card:Header title="Order Returns" subtitle="Credit memos G2" iconSrc="sap-icon://undo"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/orderReturns}" level="H2"/></VBox></f:content>
           </f:Card>
@@ -77,32 +77,32 @@
         <Title text="Logistics, Inventory &amp; Suppliers" level="H5" class="sapUiTinyMarginBottom"/>
         <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardGreen sapUiTinyMarginEnd">
             <f:header><card:Header title="Active Suppliers" iconSrc="sap-icon://supplier"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/activeSuppliers}" level="H2"/></VBox></f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
             <f:header><card:Header title="At-Risk Suppliers" iconSrc="sap-icon://status-negative" statusText="{ui>/kpis/atRiskSuppliers}" statusState="Error"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/atRiskSuppliers}" level="H2"/></VBox></f:content>
           </f:Card>
 
-           <f:Card width="13rem" class="sapUiTinyMarginEnd">
+           <f:Card width="13rem" class="ctCard ctCardAmber sapUiTinyMarginEnd">
             <f:header><card:Header title="Critical Stock" subtitle="MM-INV · Out of stock or &lt; 14d" iconSrc="sap-icon://inventory" statusText="{ui>/kpis/inventoryCritical}" statusState="Error"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/kpis/inventoryCritical}" level="H2"/></VBox></f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardTeal sapUiTinyMarginEnd">
             <f:header><card:Header title="Avg Days of Cover" subtitle="Portfolio average" iconSrc="sap-icon://time-entry-request"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/kpis/avgDaysOfCover}" level="H2"/></VBox></f:content>
           </f:Card>
           
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardIndigo sapUiTinyMarginEnd">
             <f:header><card:Header title="Total Shipments" subtitle="TrackCargo · Live" iconSrc="sap-icon://shipping-status"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/totalShipments}" level="H2"/></VBox></f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardBlue sapUiTinyMarginEnd">
             <f:header><card:Header title="Logistics OTR" subtitle="On-time rate" iconSrc="sap-icon://lateness" statusText="{ui>/kpis/logisticsOTR}" statusState="{ui>/kpis/logisticsOTRState}"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/logisticsOTR}" level="H2"/></VBox></f:content>
           </f:Card>
@@ -113,7 +113,7 @@
       <Title text="Accounts Payable &amp; Receivable" level="H5" class="sapUiTinyMarginBottom"/>
 <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
 <!--  AP / AR tiles — data from API_OPLACCTGDOC_SRV (single service, AccountType K/D)  -->
-<f:Card width="13rem" class="sapUiTinyMarginEnd">
+<f:Card width="13rem" class="ctCard ctCardBlue sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Total Payables" iconSrc="sap-icon://expense-report"/>
 </f:header>
@@ -123,7 +123,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="13rem" class="sapUiTinyMarginEnd">
+<f:Card width="13rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Overdue Payables" iconSrc="sap-icon://alert" statusText="{ui>/kpis/overduePayables}" statusState="Error"/>
 </f:header>
@@ -133,7 +133,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="13rem" class="sapUiTinyMarginEnd">
+<f:Card width="13rem" class="ctCard ctCardGreen sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Total Receivables" subtitle="AR · API_OPLACCTGDOC_SRV · AccountType='D'" iconSrc="sap-icon://money-bills"/>
 </f:header>
@@ -143,7 +143,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="13rem" class="sapUiTinyMarginEnd">
+<f:Card width="13rem" class="ctCard ctCardAmber sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Overdue Receivables" subtitle="AR · NetDueDate past today" iconSrc="sap-icon://alert" statusText="{ui>/kpis/overdueReceivables}" statusState="Error"/>
 </f:header>
@@ -154,7 +154,7 @@
 </f:content>
 </f:Card>
 <!--  High Dunning replaces credit limit — credit limit not available in API_OPLACCTGDOC_SRV  -->
-<f:Card width="13rem" class="sapUiTinyMarginEnd">
+<f:Card width="13rem" class="ctCard ctCardPurple sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="High Dunning (≥ Lvl 3)" subtitle="AR · DunningLevel ge 3" iconSrc="sap-icon://warning" statusText="{ui>/kpis/highDunningItems}" statusState="Error"/>
 </f:header>

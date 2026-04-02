@@ -13,15 +13,15 @@
         <!-- ── KPI Tiles ──────────────────────────────── -->
         <Title text="Procurement" level="H4" class="sapUiSmallMarginBottom"/>
         <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardBlue sapUiTinyMarginEnd">
             <f:header><card:Header title="Open POs" subtitle="Not closed · YTD" iconSrc="sap-icon://project-definition-triangle-2"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/openPOs}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardGreen sapUiTinyMarginEnd">
             <f:header><card:Header title="Closed POs" subtitle="closed" iconSrc="sap-icon://completed" statusText="{ui>/kpis/overduePOs}" statusState="Error"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/closedPOs}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
             <f:header><card:Header title="Blocked POs" subtitle="Status = B" iconSrc="sap-icon://locked" statusText="{ui>/kpis/blockedPOs}" statusState="Error"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/blockedPOs}" level="H2"/></VBox></f:content>
           </f:Card>

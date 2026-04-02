@@ -26,7 +26,7 @@
         ══════════════════════════════════════════════  -->
 <Title text="Accounts Payable — Vendor Open Items (AccountType='K')" level="H4" class="sapUiSmallMarginBottom"/>
 <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardBlue sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Total Payables" subtitle="API_OPLACCTGDOC_SRV" iconSrc="sap-icon://expense-report"/>
 </f:header>
@@ -36,7 +36,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Overdue Payables" subtitle="Past NetDueDate" iconSrc="sap-icon://alert" statusText="{fin>/ap/kpis/overduePayables}" statusState="Error"/>
 </f:header>
@@ -46,7 +46,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardAmber sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Overdue %" subtitle="Of total AP balance" iconSrc="sap-icon://percentage" statusText="{fin>/ap/kpis/overduePct}" statusState="Error"/>
 </f:header>
@@ -56,7 +56,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardIndigo sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Open Items" subtitle="IsCleared = false" iconSrc="sap-icon://document"/>
 </f:header>
@@ -66,7 +66,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardTeal sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Overdue Items" subtitle="NetDueDate in past" iconSrc="sap-icon://time-entry-request" statusText="{fin>/ap/kpis/overdueItems}" statusState="Warning"/>
 </f:header>
@@ -76,7 +76,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardPurple sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Blocked Payments" subtitle="PaymentBlockingReason ne ''" iconSrc="sap-icon://locked" statusText="{fin>/ap/kpis/blockedPayments}" statusState="Error"/>
 </f:header>
@@ -86,7 +86,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardGreen sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Cash Discount at Risk" subtitle="Discount window expired" iconSrc="sap-icon://customer-financial-fact-sheet" statusText="{fin>/ap/kpis/cashDiscountAtRisk}" statusState="Warning"/>
 </f:header>
@@ -200,7 +200,7 @@
         ══════════════════════════════════════════════  -->
 <Title text="Accounts Receivable — Customer Open Items (AccountType='D')" level="H4" class="sapUiSmallMarginTop sapUiSmallMarginBottom"/>
 <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardGreen sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Total Receivables" subtitle="API_OPLACCTGDOC_SRV" iconSrc="sap-icon://money-bills"/>
 </f:header>
@@ -210,7 +210,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Overdue Receivables" subtitle="Past NetDueDate" iconSrc="sap-icon://alert" statusText="{fin>/ar/kpis/overdueReceivables}" statusState="Error"/>
 </f:header>
@@ -220,7 +220,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardAmber sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Overdue %" subtitle="Of total AR balance" iconSrc="sap-icon://percentage" statusText="{fin>/ar/kpis/overduePct}" statusState="Error"/>
 </f:header>
@@ -230,7 +230,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardIndigo sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Open Items" subtitle="IsCleared = false" iconSrc="sap-icon://document"/>
 </f:header>
@@ -240,7 +240,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardTeal sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="Overdue Items" subtitle="NetDueDate in past" iconSrc="sap-icon://time-entry-request" statusText="{fin>/ar/kpis/overdueItems}" statusState="Warning"/>
 </f:header>
@@ -250,7 +250,7 @@
 </VBox>
 </f:content>
 </f:Card>
-<f:Card width="12rem" class="sapUiTinyMarginEnd">
+<f:Card width="12rem" class="ctCard ctCardPurple sapUiTinyMarginEnd">
 <f:header>
 <card:Header title="High Dunning (≥ Lvl 3)" subtitle="DunningLevel ge 3" iconSrc="sap-icon://warning" statusText="{fin>/ar/kpis/highDunningItems}" statusState="Error"/>
 </f:header>

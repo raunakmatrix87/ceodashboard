@@ -12,19 +12,19 @@
 
         <Title text="Sales &amp; Revenue" level="H4" class="sapUiSmallMarginBottom"/>
         <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardGreen sapUiTinyMarginEnd">
             <f:header><card:Header title="Revenue (MTD)" subtitle="SD Billing · F2 invoices" iconSrc="sap-icon://money-bills" statusText="Live" statusState="Success"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/revenue}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardBlue sapUiTinyMarginEnd">
             <f:header><card:Header title="Open Sales Orders" subtitle="SD · Not completed" iconSrc="sap-icon://sales-order"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/openOrders}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
             <f:header><card:Header title="Blocked Orders" subtitle="Reason code set" iconSrc="sap-icon://locked" statusText="{ui>/kpis/blockedOrders}" statusState="Error"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/blockedOrders}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardPurple sapUiTinyMarginEnd">
             <f:header><card:Header title="Returns (MTD)" subtitle="Credit memos G2" iconSrc="sap-icon://undo"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/kpis/orderReturns}" level="H2"/></VBox></f:content>
           </f:Card>

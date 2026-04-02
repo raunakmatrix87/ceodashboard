@@ -22,22 +22,22 @@
 
         <!-- ── KPI Tiles ──────────────────────────────── -->
         <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardIndigo sapUiTinyMarginEnd">
             <f:header><card:Header title="Total Shipments" subtitle="Sea + Air · Live" iconSrc="sap-icon://shipping-status"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin">
               <Title text="{ui>/logisticsKpis/totalShipments}" level="H2"/>
               <Text text="{= 'Sea: ' + ${ui>/logisticsKpis/seaTotal} + ' · Air: ' + ${ui>/logisticsKpis/airTotal}}" class="sapUiSmallText"/>
             </VBox></f:content>
           </f:Card>
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
             <f:header><card:Header title="Delayed Shipments" subtitle="Past ETA" iconSrc="sap-icon://lateness" statusText="{ui>/logisticsKpis/delayed}" statusState="Error"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/logisticsKpis/delayed}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardGreen sapUiTinyMarginEnd">
             <f:header><card:Header title="On-Time Rate" subtitle="Target ≥ 90%" iconSrc="sap-icon://status-positive" statusText="{ui>/logisticsKpis/onTimeRate}" statusState="{ui>/logisticsKpis/onTimeRateState}"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/logisticsKpis/onTimeRate}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardTeal sapUiTinyMarginEnd">
             <f:header><card:Header title="Avg Delay" subtitle="Delayed shipments" iconSrc="sap-icon://time-entry-request"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/logisticsKpis/avgDelayDays}" level="H2"/></VBox></f:content>
           </f:Card>

@@ -17,6 +17,147 @@ html, body, #content { height: 100%; overflow: hidden; }
 /* KPI card uniform height */
 .sapFCard { min-height: 6rem; }
 
+/* Control-tower KPI card colors inspired by the reference demo */
+:root {
+  --ct-blue: #0070f2;
+  --ct-blue-bg-top: #f6f9ff;
+  --ct-blue-bg-bottom: #e8f1ff;
+  --ct-blue-border: #c8dbff;
+  --ct-green: #107e3e;
+  --ct-green-bg-top: #f3fbf5;
+  --ct-green-bg-bottom: #e4f4e8;
+  --ct-green-border: #c3e1cb;
+  --ct-amber: #e76500;
+  --ct-amber-bg-top: #fff8ef;
+  --ct-amber-bg-bottom: #fff0d9;
+  --ct-amber-border: #ffd7a7;
+  --ct-red: #bb0000;
+  --ct-red-bg-top: #fff5f5;
+  --ct-red-bg-bottom: #fde8e7;
+  --ct-red-border: #f0c3c0;
+  --ct-teal: #0b6868;
+  --ct-teal-bg-top: #f2fbfb;
+  --ct-teal-bg-bottom: #def3f3;
+  --ct-teal-border: #b7dddd;
+  --ct-purple: #6e1f92;
+  --ct-purple-bg-top: #fbf6ff;
+  --ct-purple-bg-bottom: #f2e7fb;
+  --ct-purple-border: #dfc4ef;
+  --ct-indigo: #1c4c8c;
+  --ct-indigo-bg-top: #f5f8ff;
+  --ct-indigo-bg-bottom: #e8eeff;
+  --ct-indigo-border: #cad6f1;
+}
+
+.ctCard.sapFCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ct-card-border, var(--sapList_BorderColor));
+  background: linear-gradient(180deg, var(--ct-card-bg-top, #ffffff) 0%, var(--ct-card-bg-bottom, #f8f9fa) 100%);
+  box-shadow: 0 0.375rem 1.125rem rgba(27, 42, 61, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ctCard.sapFCard::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.28rem;
+  background: var(--ct-card-accent, var(--sapBrandColor));
+  z-index: 1;
+}
+
+.ctCard.sapFCard:hover {
+  transform: translateY(-0.125rem);
+  box-shadow: 0 0.625rem 1.5rem rgba(27, 42, 61, 0.12);
+}
+
+.ctCard .sapFCardHeader {
+  background: transparent;
+  border-bottom: 1px solid rgba(28, 32, 40, 0.08);
+}
+
+.ctCard .sapFCardContent {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.ctCard .sapFCardHeader .sapFCardTitle,
+.ctCard .sapFCardHeader .sapFCardStatus,
+.ctCard .sapFCardContent .sapMTitle {
+  color: var(--ct-card-value, var(--ct-card-accent, var(--sapTextColor)));
+}
+
+.ctCard .sapFCardHeader .sapFCardSubtitle,
+.ctCard .sapFCardContent .sapMText {
+  color: rgba(28, 32, 40, 0.72);
+}
+
+.ctCard .sapFCardHeader .sapUiIcon {
+  color: var(--ct-card-accent, var(--sapBrandColor));
+  background: rgba(255, 255, 255, 0.62);
+  border-radius: 0.6rem;
+  padding: 0.4rem;
+  box-sizing: content-box;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.ctCardBlue {
+  --ct-card-accent: var(--ct-blue);
+  --ct-card-value: #0a4ea6;
+  --ct-card-bg-top: var(--ct-blue-bg-top);
+  --ct-card-bg-bottom: var(--ct-blue-bg-bottom);
+  --ct-card-border: var(--ct-blue-border);
+}
+
+.ctCardGreen {
+  --ct-card-accent: var(--ct-green);
+  --ct-card-value: #0c6733;
+  --ct-card-bg-top: var(--ct-green-bg-top);
+  --ct-card-bg-bottom: var(--ct-green-bg-bottom);
+  --ct-card-border: var(--ct-green-border);
+}
+
+.ctCardAmber {
+  --ct-card-accent: var(--ct-amber);
+  --ct-card-value: #a34c06;
+  --ct-card-bg-top: var(--ct-amber-bg-top);
+  --ct-card-bg-bottom: var(--ct-amber-bg-bottom);
+  --ct-card-border: var(--ct-amber-border);
+}
+
+.ctCardRed {
+  --ct-card-accent: var(--ct-red);
+  --ct-card-value: #8e1717;
+  --ct-card-bg-top: var(--ct-red-bg-top);
+  --ct-card-bg-bottom: var(--ct-red-bg-bottom);
+  --ct-card-border: var(--ct-red-border);
+}
+
+.ctCardTeal {
+  --ct-card-accent: var(--ct-teal);
+  --ct-card-value: #0c5858;
+  --ct-card-bg-top: var(--ct-teal-bg-top);
+  --ct-card-bg-bottom: var(--ct-teal-bg-bottom);
+  --ct-card-border: var(--ct-teal-border);
+}
+
+.ctCardPurple {
+  --ct-card-accent: var(--ct-purple);
+  --ct-card-value: #5a2578;
+  --ct-card-bg-top: var(--ct-purple-bg-top);
+  --ct-card-bg-bottom: var(--ct-purple-bg-bottom);
+  --ct-card-border: var(--ct-purple-border);
+}
+
+.ctCardIndigo {
+  --ct-card-accent: var(--ct-indigo);
+  --ct-card-value: #234673;
+  --ct-card-bg-top: var(--ct-indigo-bg-top);
+  --ct-card-bg-bottom: var(--ct-indigo-bg-bottom);
+  --ct-card-border: var(--ct-indigo-border);
+}
+
 /* Small text helper */
 .sapUiSmallText { font-size: 0.75rem; color: var(--sapContent_LabelColor); }
 

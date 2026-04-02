@@ -17,19 +17,19 @@
 
         <!-- ── Summary Tiles ──────────────────────────── -->
         <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
-          <f:Card width="11rem" class="sapUiTinyMarginEnd">
+          <f:Card width="11rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
             <f:header><card:Header title="High Priority" subtitle="Immediate action" iconSrc="sap-icon://alert" statusText="{ui>/alertSummary/high}" statusState="Error"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/alertSummary/high}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="11rem" class="sapUiTinyMarginEnd">
+          <f:Card width="11rem" class="ctCard ctCardAmber sapUiTinyMarginEnd">
             <f:header><card:Header title="Medium" subtitle="Review recommended" iconSrc="sap-icon://warning2" statusText="{ui>/alertSummary/medium}" statusState="Warning"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/alertSummary/medium}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="11rem" class="sapUiTinyMarginEnd">
+          <f:Card width="11rem" class="ctCard ctCardBlue sapUiTinyMarginEnd">
             <f:header><card:Header title="Informational" subtitle="FYI" iconSrc="sap-icon://message-information"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/alertSummary/low}" level="H2"/></VBox></f:content>
           </f:Card>
-          <f:Card width="11rem" class="sapUiTinyMarginEnd">
+          <f:Card width="11rem" class="ctCard ctCardPurple sapUiTinyMarginEnd">
             <f:header><card:Header title="Total Alerts" subtitle="All modules" iconSrc="sap-icon://bell"/></f:header>
             <f:content><VBox alignItems="Center" class="sapUiSmallMargin"><Title text="{ui>/data/alertCount}" level="H2"/></VBox></f:content>
           </f:Card>

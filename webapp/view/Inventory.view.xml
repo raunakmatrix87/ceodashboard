@@ -53,7 +53,7 @@
         <Title text="Inventory" level="H4" class="sapUiSmallMarginBottom"/>
         <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMarginBottom">
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardIndigo sapUiTinyMarginEnd">
             <f:header>
               <card:Header
                 title="Total Materials"
@@ -67,7 +67,7 @@
             </f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardRed sapUiTinyMarginEnd">
             <f:header>
               <card:Header
                 title="Critical / Out of Stock"
@@ -83,7 +83,7 @@
             </f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardAmber sapUiTinyMarginEnd">
             <f:header>
               <card:Header
                 title="At Risk"
@@ -99,7 +99,7 @@
             </f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardGreen sapUiTinyMarginEnd">
             <f:header>
               <card:Header
                 title="Healthy Materials"
@@ -115,7 +115,7 @@
             </f:content>
           </f:Card>
 
-          <f:Card width="13rem" class="sapUiTinyMarginEnd">
+          <f:Card width="13rem" class="ctCard ctCardTeal sapUiTinyMarginEnd">
             <f:header>
               <card:Header
                 title="Avg Days of Cover"
